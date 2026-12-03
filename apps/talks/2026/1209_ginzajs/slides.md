@@ -402,7 +402,7 @@ layout: section
 
 # 全体像: 書き手 → 1 本の木 → 描画先
 
-```mermaid {theme: 'neutral', scale: 0.56}
+```mermaid {theme: 'neutral', scale: 0.635}
 flowchart LR
   subgraph writers["書き手"]
     G["GUI で並べる人"]
@@ -410,8 +410,9 @@ flowchart LR
     A["AI"]
   end
   C["カタログで検証"]
-  T[("保存する木<br/>hast")]
-  E["展開<br/>hast → hast"]
+  T[("保存する木<br/>HTML の AST")]
+  E["展開<br/>クラスを足し、<br/>独自の要素を<br/>標準の要素に置き換える"]
+  D[("描画する木<br/>標準の要素だけ")]
   subgraph readers["描画先"]
     V["Vue"]
     R["React"]
@@ -420,17 +421,17 @@ flowchart LR
   G -.-> C
   H -- "HTML" --> C
   A -- "JSON" --> C
-  C --> T --> E
-  E --> V
-  E -.-> R
-  E --> S
+  C --> T --> E --> D
+  D --> V
+  D -.-> R
+  D --> S
 ```
 
 <div class="mt-2 text-base tight">
 
 - 保存する木（AST）を 1 本にして、その前後に**システム境界を 2 つ**引く
   - **書き手と木のあいだ**: 入力の経路は書き手ごとに違うが、どれも同じカタログで検証する
-  - **木と描画先のあいだ**: 木を描画用に展開してから、描画先ごとの形に変換する
+  - **木と描画先のあいだ**: 保存する木を、**描画する木に展開**してから、描画先ごとの形に変換する
 - 描画する側は、どの書き手が作った木かを区別しない
 
 </div>

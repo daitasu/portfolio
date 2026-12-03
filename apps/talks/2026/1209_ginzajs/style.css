@@ -1,0 +1,75 @@
+.slidev-layout p.src { margin-top: 0.4rem !important; font-size: 0.65rem !important; color: var(--dt-text-muted); line-height: 1.4 !important; }
+.cover-sub { margin-top: 0.5rem; font-size: 1.1rem; color: var(--dt-text-muted); }
+.tight li { margin: 0.2rem 0 !important; line-height: 1.6 !important; }
+.tbl table { width: 100%; border-collapse: collapse; }
+.tbl th, .tbl td { padding: 0.45rem 0.8rem !important; border-bottom: 1px solid var(--dt-border); text-align: left; vertical-align: top; line-height: 1.6; }
+.tbl th { color: var(--dt-text-muted); font-weight: 600; }
+.tbl td:first-child { font-weight: 700; white-space: nowrap; }
+.flow { display: flex; align-items: stretch; justify-content: center; gap: 0.8rem; }
+.flow > div { flex: 1; padding: 0.9rem 1rem; border-radius: 12px; background: var(--dt-surface); border: 1px solid var(--dt-border); text-align: center; }
+.flow > div.hot { border-color: var(--dt-accent); background: var(--dt-accent-soft); }
+.flow > span { align-self: center; color: var(--dt-text-muted); font-size: 1.4rem; }
+.flow p { margin: 0; line-height: 1.6; }
+.flow .who { font-weight: 700; font-size: 1.15rem; }
+.flow .what { font-size: 0.85rem; color: var(--dt-text-muted); }
+.placeholder { display: grid; place-items: center; height: 19rem; border: 2px dashed var(--dt-border); border-radius: 0.5rem; color: var(--dt-text-muted); }
+.slidev-layout .card { padding: 1rem 1.2rem; border-radius: 12px; background: var(--dt-surface); border: 1px solid var(--dt-border); }
+.slidev-layout .card.hot { border-color: var(--dt-accent); background: var(--dt-accent-soft); }
+.slidev-layout .card p { margin: 0; line-height: 1.6; }
+.slidev-layout .card h3 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--dt-text); }
+.card-head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+.ico { display: inline-grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--dt-accent-soft); color: var(--dt-accent); font-size: 1.3rem; }
+.slidev-layout .card p.eg { margin: 0.4rem 0 0.6rem; font-size: 0.85rem; color: var(--dt-text-muted); }
+.slidev-layout .card p.row { display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.45rem; }
+.row > svg { flex: none; margin-top: 0.2em; font-size: 1.15rem; color: var(--dt-accent); }
+.row > svg.ng { color: var(--dt-text-muted); }
+.row > span:first-of-type { flex: 1; }
+.slidev-layout .card p.pills { display: flex; gap: 0.5rem; margin-top: 0.7rem; }
+.pill { display: inline-block; flex: none; padding: 0.1rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.pill.solid { background: var(--dt-accent); color: #fff; }
+.pill.soft { background: var(--dt-accent-soft); color: var(--dt-accent); }
+.pill.line { border: 1px solid var(--dt-text-muted); color: var(--dt-text-muted); }
+.tile { display: flex; align-items: center; gap: 0.8rem; font-weight: 700; }
+.callout { display: flex; align-items: center; gap: 1rem; max-width: 80%; margin: 1.5rem auto 0; padding: 0.8rem 1.4rem; border-radius: 12px; background: var(--dt-accent-soft); border: 1px solid var(--dt-accent); }
+.slidev-layout .callout p { margin: 0; font-weight: 700; font-size: 1.15rem; line-height: 1.6; }
+.slidev-layout .card p.tool { font-size: 1.3rem; font-weight: 700; color: var(--dt-accent); }
+.slidev-layout .card p.vendor { font-size: 0.8rem; color: var(--dt-text-muted); }
+.slidev-layout .card p.desc { margin-top: 0.6rem; font-size: 0.95rem; }
+.flow > span.lbl { display: flex; flex-direction: column; align-items: center; flex: 1.1; font-size: 0.78rem; line-height: 1.5; text-align: center; color: var(--dt-text-muted); }
+.flow > span.lbl svg { font-size: 1.3rem; color: var(--dt-accent); }
+.flow > div > .ico { margin-bottom: 0.5rem; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.slidev-layout .steps p, .slidev-layout .qs p { margin: 0; }
+.slidev-layout p.step-no { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; color: var(--dt-accent); }
+.slidev-layout p.step-title { margin-top: 0.3rem; font-size: 1.2rem; font-weight: 700; line-height: 1.5; }
+.slidev-layout p.step-body { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.7; }
+.qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.slidev-layout .qs p.step-title { font-size: 1rem; }
+.slidev-layout .qs p.step-body { font-size: 0.85rem; }
+.flow.trio { width: 44rem; }
+.flow.trio .who { white-space: nowrap; }
+.tile.col { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.roomy .card { padding: 1.4rem 1.6rem; }
+.slidev-layout .roomy .card p { font-size: 1.1rem; }
+.slidev-layout .roomy .card p.eg { font-size: 0.95rem; }
+.slidev-layout .roomy .card h3 { font-size: 1.3rem; }
+.slidev-layout .ways .card { padding: 0.7rem 1.1rem 0.5rem; }
+.slidev-layout .ways .card-head { margin-bottom: 0.3rem; }
+.slidev-layout .ways .card p.row { margin-top: 0.25rem; }
+.slidev-layout .ways .card p.eg { margin: 0.4rem 0 0; font-size: 0.75rem; line-height: 1.5; }
+.shot { margin: 0.5rem 0 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--dt-border); border-radius: 8px; background: #fff; }
+.shot figcaption { margin-top: 0.15rem; font-size: 0.7rem; color: var(--dt-text-muted); text-align: right; }
+.collage { position: relative; height: 17.8rem; margin-top: 0.8rem; }
+.collage figure { position: absolute; margin: 0; }
+.collage img { display: block; width: 100%; border: 1px solid var(--dt-border); border-radius: 10px; box-shadow: var(--dt-shadow-card); }
+.collage figcaption { margin-top: 0.35rem; font-size: 1rem; line-height: 1.4; }
+.collage figcaption b { font-weight: 700; }
+.collage figcaption span { margin-left: 0.5rem; font-size: 0.8rem; color: var(--dt-text-muted); }
+.collage .c1 { left: 0; top: 0.3rem; width: 20rem; transform: rotate(-2deg); }
+.collage .c2 { left: 18.4rem; top: 3.6rem; width: 15.6rem; transform: rotate(1.5deg); z-index: 2; }
+.collage .c3 { right: 0; top: 1.6rem; width: 20.2rem; transform: rotate(2deg); }
+.tbl.dense table { table-layout: fixed; }
+.tbl.dense th:first-child { width: 7.5rem; }
+.tbl.dense th, .tbl.dense td { padding: 0.15rem 0.8rem !important; }
+.slidev-layout p.down { margin: 0.2rem 0 0; text-align: center; font-size: 0.9rem; line-height: 1.2; color: var(--dt-accent); }

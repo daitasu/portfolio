@@ -53,3 +53,23 @@
 .slidev-layout .roomy .card p { font-size: 1.1rem; }
 .slidev-layout .roomy .card p.eg { font-size: 0.95rem; }
 .slidev-layout .roomy .card h3 { font-size: 1.3rem; }
+.slidev-layout .ways .card { padding: 0.7rem 1.1rem 0.5rem; }
+.slidev-layout .ways .card-head { margin-bottom: 0.3rem; }
+.slidev-layout .ways .card p.row { margin-top: 0.25rem; }
+.slidev-layout .ways .card p.eg { margin: 0.4rem 0 0; font-size: 0.75rem; line-height: 1.5; }
+.shot { margin: 0.5rem 0 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--dt-border); border-radius: 8px; background: #fff; }
+.shot figcaption { margin-top: 0.15rem; font-size: 0.7rem; color: var(--dt-text-muted); text-align: right; }
+.collage { position: relative; height: 17.8rem; margin-top: 0.8rem; }
+.collage figure { position: absolute; margin: 0; }
+.collage img { display: block; width: 100%; border: 1px solid var(--dt-border); border-radius: 10px; box-shadow: var(--dt-shadow-card); }
+.collage figcaption { margin-top: 0.35rem; font-size: 1rem; line-height: 1.4; }
+.collage figcaption b { font-weight: 700; }
+.collage figcaption span { margin-left: 0.5rem; font-size: 0.8rem; color: var(--dt-text-muted); }
+.collage .c1 { left: 0; top: 0.3rem; width: 20rem; transform: rotate(-2deg); }
+.collage .c2 { left: 18.4rem; top: 3.6rem; width: 15.6rem; transform: rotate(1.5deg); z-index: 2; }
+.collage .c3 { right: 0; top: 1.6rem; width: 20.2rem; transform: rotate(2deg); }
+.tbl.dense table { table-layout: fixed; }
+.tbl.dense th:first-child { width: 7.5rem; }
+.tbl.dense th, .tbl.dense td { padding: 0.15rem 0.8rem !important; }
+.slidev-layout p.down { margin: 0.2rem 0 0; text-align: center; font-size: 0.9rem; line-height: 1.2; color: var(--dt-accent); }

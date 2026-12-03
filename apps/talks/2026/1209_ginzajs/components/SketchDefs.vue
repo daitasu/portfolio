@@ -31,6 +31,10 @@
         <path class="sk-paper" d="M-23 -6 l5 -13 h36 l5 13 z" />
         <path d="M-8 -19 v13 M8 -19 v13 M-5 20 v-14 h10 v14" />
       </g>
+      <g id="sk-ai">
+        <path class="sk-paper" d="M0 -24 C2 -9 9 -2 24 0 C9 2 2 9 0 24 C-2 9 -9 2 -24 0 C-9 -2 -2 -9 0 -24 Z" />
+        <path d="M22 -26 v12 M16 -20 h12" />
+      </g>
       <g id="sk-arrow">
         <path d="M0 0 C-2 10 2 20 0 32 M-6 24 L0 33 L6 24" />
       </g>
@@ -69,4 +73,5 @@ svg.sk { display: block; width: auto; overflow: visible; }
 .slidev-layout p.sk-cap { position: absolute; top: -0.85rem; left: 1.2rem; margin: 0; padding: 0 0.7rem; background: var(--dt-bg, #fff); font-size: 0.9rem; font-weight: 700; line-height: 1.6; color: var(--dt-text-muted, #6b7280); white-space: nowrap; }
 .slidev-layout .sk-frame.hot p.sk-cap { color: var(--dt-accent, #4a90d9); }
 .sk-cap .sk-hand { margin-left: 0.6rem; }
+.slidev-layout p.sk-label { margin: 0.1rem 0 0.5rem; text-align: center; font-size: 1rem; font-weight: 700; line-height: 1.5; }
 </style>

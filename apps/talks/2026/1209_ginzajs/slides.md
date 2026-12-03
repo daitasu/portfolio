@@ -120,85 +120,42 @@ layout: intro
 
 ---
 
-# 「ユーザーが UI を作る」方法は 2 つあった
+# ユーザー（中間事業者）が UI を作る方法は 2 通り
 
-<div class="grid grid-cols-2 gap-6 mt-8 roomy">
+<div class="grid grid-cols-2 gap-6 mt-4 ways">
   <div class="card">
     <div class="card-head"><span class="ico"><ph-squares-four /></span><h3>GUI でブロックを組み立てる</h3></div>
     <p>用意された部品を選んで並べる</p>
-    <p class="eg">WordPress のブロックエディタ<br>Shopify のテーマエディタ<br>Google Sites、Microsoft Power Pages</p>
     <p class="row"><ph-check-circle /><span>レイアウトが崩れにくい</span></p>
     <p class="row"><ph-warning-circle class="ng" /><span><strong>作れる画面は、部品の組み合わせが基本</strong></span></p>
+    <p class="eg">例: WordPress のブロックエディタ、Shopify のテーマエディタ、Google Sites、Microsoft Power Pages</p>
+    <figure class="shot"><img :src="$public('/shot-wp-blocks.png')" alt="WordPress のブロックエディタで、ブロックの一覧を開いた画面" /><figcaption>WordPress のブロックエディタ</figcaption></figure>
   </div>
   <div class="card">
     <div class="card-head"><span class="ico"><ph-code /></span><h3>カスタム HTML を自分で書く</h3></div>
     <p>HTML を自分で書いて、画面に埋め込む</p>
-    <p class="eg">WordPress の「カスタム HTML」ブロック<br>Shopify の「カスタム Liquid」<br>Google Sites の埋め込みコード</p>
     <p class="row"><ph-check-circle /><span>自由に作れる</span></p>
     <p class="row"><ph-warning-circle class="ng" /><span><strong>HTML を書ける人が要る</strong></span></p>
+    <p class="eg">例: WordPress の「カスタム HTML」ブロック、Shopify の「カスタム Liquid」、Google Sites の埋め込みコード</p>
+    <figure class="shot"><img :src="$public('/shot-wp-html.png')" alt="WordPress の「カスタム HTML」ブロックで、HTML を書いている画面" /><figcaption>WordPress の「カスタム HTML」ブロック</figcaption></figure>
   </div>
 </div>
+
+<p class="src">画像: WordPress.org Documentation「Adding a new block」「Custom HTML」</p>
 
 ---
 
-# どちらも、「デザインを考える」のは事業者
+# デザイン領域への AI 進出と Generative UI
 
-<p class="mt-4 text-lg">中間事業者がいるプロダクトでは、画面のデザインを<strong>事業者が自分で考える</strong>ことになる。</p>
+<p class="mt-3 text-lg">この 1〜2 年でデザイン領域に AI が進出し、AI が UI を動的に作る「<strong>Generative UI</strong>」も普及した。</p>
 
-<div class="grid grid-cols-2 gap-6 mt-3">
-  <div class="card">
-    <div class="card-head"><span class="ico"><ph-squares-four /></span><h3>GUI</h3></div>
-    <p>部品はそろっているが、どう並べれば良い画面になるかは自分で考える</p>
-    <p class="pills"><span class="pill soft">デザインを考える力</span></p>
-  </div>
-  <div class="card">
-    <div class="card-head"><span class="ico"><ph-code /></span><h3>HTML</h3></div>
-    <p>デザインを考えたうえで、それを HTML で書く力も要る</p>
-    <p class="pills"><span class="pill soft">デザインを考える力</span><span class="pill soft">HTML を書く力</span></p>
-  </div>
+<div class="collage">
+  <figure class="c1"><img :src="$public('/shot-claude-design.jpg')" alt="Claude Design の画面" /><figcaption><b>Claude Design</b><span>Anthropic</span></figcaption></figure>
+  <figure class="c2"><img :src="$public('/shot-cursor-design-mode.jpg')" alt="Cursor の Design Mode で、画面の要素を選んで指示している画面" /><figcaption><b>Design Mode</b><span>Cursor</span></figcaption></figure>
+  <figure class="c3"><img :src="$public('/shot-shopify-mcp-ui.jpg')" alt="Shopify の MCP UI で、会話の中にカートと商品の UI が出ている画面" /><figcaption><b>Generative UI</b><span>Shopify（MCP UI）</span></figcaption></figure>
 </div>
 
-<p class="mt-4 text-base">デザインを本業としない事業者も多い。事業者がやりたいのは、店を開く、商品を売る、情報を届けることである。</p>
-
-<div class="callout" style="margin-top: 1rem;"><span class="ico"><ph-lightbulb /></span><p>デザインを考える作業を、AI が補助するツールが出てきている</p></div>
-
----
-
-# デザインを AI が補助するツール
-
-<div class="grid grid-cols-2 gap-3 mt-4 tools">
-  <div class="card">
-    <p class="tool">Sidekick</p>
-    <p class="vendor">Shopify</p>
-    <p class="desc">テーマを編集する画面で、欲しいブロックを言葉で説明すると、ブロックを生成する</p>
-  </div>
-  <div class="card">
-    <p class="tool">Copilot</p>
-    <p class="vendor">Microsoft Power Pages</p>
-    <p class="desc">デザインスタジオで、言葉で説明すると、ページやセクション、フォームを追加する</p>
-  </div>
-  <div class="card">
-    <p class="tool">Design Mode</p>
-    <p class="vendor">Cursor（旧 visual editor）</p>
-    <p class="desc">ブラウザに表示した画面の要素を選び、変更を言葉で指示する</p>
-  </div>
-  <div class="card">
-    <p class="tool">Claude Design</p>
-    <p class="vendor">Anthropic Labs</p>
-    <p class="desc">会話しながら、プロトタイプやスライドを作る</p>
-  </div>
-</div>
-
-<p class="mt-3 text-lg">ユーザーが UI を作るときの新しい<strong>書き手</strong>として、AI が加わっていく。</p>
-
-<p class="src">出典: Shopify Help Center「Generating theme blocks with Sidekick in the theme editor」／learn.microsoft.com/power-pages/faqs-design-studio／cursor.com/blog/browser-visual-editor、cursor.com/blog/design-mode／Anthropic「Introducing Claude Design by Anthropic Labs」（2026-04-17）</p>
-
-<style>
-.slidev-layout .tools .card { padding: 0.7rem 1.2rem; }
-.slidev-layout .tools .card p.tool { display: inline; font-size: 1.15rem; }
-.slidev-layout .tools .card p.vendor { display: inline; margin-left: 0.6rem; }
-.slidev-layout .tools .card p.desc { margin-top: 0.3rem; font-size: 0.9rem; }
-</style>
+<p class="src">画像: Anthropic「Introducing Claude Design by Anthropic Labs」／cursor.com/blog/design-mode／shopify.engineering/mcp-ui-breaking-the-text-wall</p>
 
 ---
 layout: section
@@ -206,46 +163,79 @@ layout: section
 
 # UI の<span class="accent">書き手</span>が 3 人になった
 
-<div class="flow mt-10 trio">
-  <div>
-    <span class="ico"><ph-squares-four /></span>
-    <p class="who">GUI で並べる人</p>
-  </div>
-  <div>
-    <span class="ico"><ph-code /></span>
-    <p class="who">HTML を書く人</p>
-  </div>
-  <div class="hot">
-    <span class="ico"><ph-sparkle /></span>
-    <p class="who">AI</p>
-  </div>
+<div class="sk-row" style="margin-top: 2.2rem">
+<SketchDefs />
+<div class="sk-frame">
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 200 122" role="img" aria-label="GUI でブロックを並べる人">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="62" y="44" />
+<rect class="sk-block" x="94" y="22" width="52" height="13" rx="2" /><rect class="sk-block" x="94" y="41" width="23" height="14" rx="2" /><rect class="sk-block sk-dash" x="124" y="46" width="24" height="14" rx="2" />
+</g>
+<text class="sk-name" x="100" y="106" text-anchor="middle">GUI で並べる人</text>
+</svg>
 </div>
-
-<div class="mt-8 text-lg text-center">
-  3 人が作るものを、<strong>同じ 1 つの画面</strong>として保存し、直せるようにしたい
+<div class="sk-frame">
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 200 122" role="img" aria-label="HTML を書く人">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="84" y="42" /><use href="#sk-laptop" x="107" y="54" />
+</g>
+<text class="sk-name" x="100" y="106" text-anchor="middle">HTML を書く人</text>
+</svg>
+</div>
+<div class="sk-frame hot">
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 200 122" role="img" aria-label="AI">
+<g class="sk-ink" filter="url(#sketch)">
+<circle class="sk-blob" cx="100" cy="44" r="36" />
+<g class="sk-hot"><use href="#sk-ai" x="98" y="46" /></g>
+</g>
+<text class="sk-name sk-accent" x="100" y="106" text-anchor="middle">AI</text>
+</svg>
+</div>
 </div>
 
 ---
 
-# AI に自由に書かせると、出力を制御できない
+# Generative UI の課題
 
 <p class="mt-4 text-lg">AI に UI のコードを直接書かせると、<strong>何が出てくるかを制御できない</strong>。</p>
 
-<div class="grid grid-cols-3 gap-4 mt-3">
-  <div class="card tile col"><span class="ico"><ph-shuffle /></span><p>生成するたびに結果が変わる</p></div>
-  <div class="card tile col"><span class="ico"><ph-palette /></span><p>スタイルがそろわない</p></div>
-  <div class="card tile col"><span class="ico"><ph-puzzle-piece /></span><p>用意していない部品を作り出す</p></div>
+<div class="sk-row" style="margin-top: 1.4rem">
+<SketchDefs />
+<div class="sk-frame">
+<svg class="sk" style="height: 7.4rem" viewBox="0 0 240 106" role="img" aria-label="同じ指示でも、生成するたびに画面の構成が変わる">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-screen" x="54" y="54" /><rect class="sk-block" x="18" y="45" width="72" height="13" rx="2" /><rect class="sk-block" x="18" y="63" width="33" height="14" rx="2" /><rect class="sk-block" x="57" y="63" width="33" height="14" rx="2" />
+<path d="M110 48 H130 M110 60 H130 M127 40 L113 68" />
+<use href="#sk-screen" x="186" y="54" /><rect class="sk-block" x="150" y="45" width="26" height="32" rx="2" /><rect class="sk-block" x="182" y="45" width="40" height="13" rx="2" /><rect class="sk-block" x="182" y="63" width="40" height="14" rx="2" />
+</g>
+</svg>
+<p class="sk-label">生成するたびに結果が変わる</p>
+</div>
+<div class="sk-frame">
+<svg class="sk" style="height: 7.4rem" viewBox="0 0 240 106" role="img" aria-label="1 つの画面の中で、部品のスタイルがばらばらになる">
+<g class="sk-ink" filter="url(#sketch)">
+<g transform="translate(120 54) scale(1.3)"><use href="#sk-screen" /><rect class="sk-block" x="-36" y="-9" width="32" height="13" rx="2" /><g class="sk-hot"><rect class="sk-block" x="4" y="-9" width="32" height="13" rx="6.5" /></g><rect class="sk-block sk-dash" x="-36" y="9" width="26" height="14" rx="2" /><rect class="sk-block" x="-2" y="8" width="30" height="12" rx="0" transform="rotate(8 13 14)" /></g>
+</g>
+</svg>
+<p class="sk-label">スタイルがそろわない</p>
+</div>
+<div class="sk-frame">
+<svg class="sk" style="height: 7.4rem" viewBox="0 0 240 106" role="img" aria-label="用意した部品の中に、用意していない部品が混ざる">
+<g class="sk-ink" filter="url(#sketch)">
+<g transform="translate(120 54) scale(1.3)"><use href="#sk-screen" /><rect class="sk-block" x="-36" y="-9" width="72" height="12" rx="2" /><rect class="sk-block" x="-36" y="8" width="30" height="15" rx="2" /><g class="sk-hot"><rect class="sk-block sk-dash" x="0" y="8" width="36" height="15" rx="2" /></g></g>
+</g>
+<text class="sk-name sk-accent" x="143" y="81" text-anchor="middle">?</text>
+</svg>
+<p class="sk-label">用意していない部品を作り出す</p>
+</div>
 </div>
 
-<div class="mt-3 text-base tight">
+<div class="mt-6 text-base tight">
 
-- 事業者が作る画面は、**エンドユーザーがそのまま使う本番の画面**である
-  - 事業者の多くは、生成されたコードを読んで確かめられない
-  - プロダクト側は、何が生成されるか分からない画面を配信するわけにはいかない
+- 事業者が作る画面は、**エンドユーザーがそのまま使う画面**である
+- AIで**いい感じ**には作りたい。しかし、事業者基準の **「ブランド独自性」「デザイン品質の担保」** は必須
 
 </div>
-
-<div class="callout" style="margin-top: 1rem;"><span class="ico"><ph-warning /></span><p>何が出るかを抑える手段なしに、AI の出力を本番には出せない</p></div>
 
 ---
 layout: two-cols
@@ -262,7 +252,7 @@ layout: two-cols
   - AI に UI のコードは書かせない
   - AI はスキーマに沿った **JSON（spec）だけ**を返す
   - 描画する側は、用意した部品で JSON を描画する
-- 何を作るかは AI に任せ、描画のしかたは部品で決める
+- 何を作るかは AI に任せ、描画は部品と規約で縛る
 
 </div>
 
@@ -349,35 +339,64 @@ export const { registry } = defineRegistry(catalog, {
 
 ---
 
-# ただし、「ユーザーが決める UI」にはそのまま使えない
+# しかし、「中間ユーザーが組む UI」とは役割が違う
 
-<p class="mt-2 text-base">これは欠点ではなく<strong>目的の違い</strong>である。json-render は「AI がその場で生成する UI」のために作られている。</p>
+<p class="mt-2 text-base">これは欠点ではなく<strong>目的の違い</strong>である。json-render は「AI が動的に生成する UI」のために作られている。</p>
 
-<div class="mt-2 text-sm tbl">
+<div class="mt-1 text-sm tbl dense">
 
-| 比べる点 | json-render | 今回ねらうこと |
+|  | json-render | やりたいこと |
 | --- | --- | --- |
-| 書き手 | AI が、json-render 独自の JSON（spec）を書く | GUI、HTML、AI の **3 人** |
-| 人による修正 | spec からコードへ書き出せる（Code Export）。<br>HTML を spec として受け取る方法は、公式ドキュメントに見当たらない | AI が組んだ画面を**人が開いて直し**、<br>直した結果を同じ形式で保存する |
-| 部品の実体 | 描画先ごとにコンポーネントを書く<br>（shadcn と shadcn-svelte は別のパッケージ） | 描画先が増えても、<br>見た目を決める場所は **1 つ**にしたい |
+| 書き手 | AI が、独自の JSON（spec）を書く | GUI、HTML、AI の **3 人** |
+| 人による修正 | コードへの書き出しは可能。人が仲介するものではない。 | AI が組んだ画面を**人が開いて直し**、同じ形式で保存する |
 
 </div>
 
-<p class="mt-2 text-lg">catalog、registry、renderer という分け方はそのまま使える。<br>足りないのは、<strong>書き手が複数いる</strong>という前提である。</p>
+<div class="sk-row" style="margin-top: 1.1rem">
+<SketchDefs />
+<div class="sk-frame">
+<p class="sk-cap">json-render</p>
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 400 136" role="img" aria-label="ユーザーが頼み、AI が生成し、なんか違うなと思ったら、またユーザーが頼み直す">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="48" y="66" />
+<path d="M76 56 C104 42 140 32 172 28 M162 22 L173 28 L164 35" />
+<g transform="translate(198 28) scale(0.7)"><use href="#sk-ai" /></g>
+<path d="M346 34 C372 50 372 84 352 100 M363 100 L351 101 L355 90" />
+<rect class="sk-paper" x="196" y="90" width="150" height="30" rx="15" />
+<path d="M192 108 C150 118 100 110 74 90 M77 101 L73 89 L85 90" />
+</g>
+<text class="sk-name" x="48" y="30" text-anchor="middle">ユーザー</text>
+<text class="sk-name" x="222" y="35">AI による生成</text>
+<text class="sk-note" x="271" y="111" text-anchor="middle">なんか違うな〜</text>
+</svg>
+</div>
+<div class="sk-frame hot">
+<p class="sk-cap">やりたいこと</p>
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 400 136" role="img" aria-label="ユーザーが頼み、AI が生成し、ここだけ変えようと思った部分だけを GUI かカスタム HTML で直す">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="48" y="66" />
+<path d="M76 56 C98 44 120 32 142 28 M132 22 L143 28 L134 35" />
+<g transform="translate(166 28) scale(0.7)"><use href="#sk-ai" /></g>
+<path d="M314 30 C330 32 338 42 339 54 M333 45 L339 55 L345 45" />
+<rect class="sk-paper" x="236" y="58" width="164" height="30" rx="15" />
+<g class="sk-hot"><path d="M340 92 C340 108 324 116 300 118 M310 124 L299 118 L308 111" />
+<path d="M100 122 C86 118 78 106 74 92 M70 102 L74 91 L83 99" /></g>
+</g>
+<text class="sk-name" x="48" y="30" text-anchor="middle">ユーザー</text>
+<text class="sk-name" x="190" y="35">AI による生成</text>
+<text class="sk-note" x="318" y="79" text-anchor="middle">ここが微妙</text>
+<text class="sk-sub sk-accent" x="200" y="108" text-anchor="middle">特定部分のみ</text><text class="sk-sub sk-accent" x="200" y="127" text-anchor="middle">GUI 変更 / カスタム HTML</text>
+</svg>
+</div>
+</div>
+
+<p class="text-base text-center mt-4">catalog、registry、renderer という分け方はそのまま使えるが、<br /><strong>書き手が複数</strong>という前提の<strong>統一描画基盤</strong>を作りたい</p>
 
 ---
 layout: section
 ---
 
 # <span class="accent">書き手</span>と<span class="accent">描画先</span>を選ばない<br>描画基盤を考えた
-
-<div class="mt-10 text-xl text-center">
-  試作の名前は <strong>tsugiki</strong>（接ぎ木）
-</div>
-
-<div class="mt-3 text-base text-center" style="color: var(--dt-text-muted);">
-  名前は、別々に育った枝（手書きの HTML と AI の出力）を 1 本の木に接ぐことから取った
-</div>
 
 ---
 

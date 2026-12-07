@@ -73,3 +73,9 @@
 .tbl.dense th:first-child { width: 7.5rem; }
 .tbl.dense th, .tbl.dense td { padding: 0.15rem 0.8rem !important; }
 .slidev-layout p.down { margin: 0.2rem 0 0; text-align: center; font-size: 0.9rem; line-height: 1.2; color: var(--dt-accent); }
+.tri-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.tri-grid.wide-right { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.18fr); }
+.tri-grid.three { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.05fr) auto minmax(0, 1.1fr); gap: 0.4rem; }
+.tri { text-align: center; }
+.tri svg.sk { margin: 0 auto; }
+.slidev-layout .tri p { margin: 0; font-size: 0.85rem; line-height: 1.4; color: var(--dt-accent); }

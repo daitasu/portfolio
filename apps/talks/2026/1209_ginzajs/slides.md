@@ -256,7 +256,7 @@ layout: two-cols
 
 </div>
 
-<p class="src">参考: <a href="https://github.com/vercel-labs/json-render" target="_blank">https://github.com/vercel-labs/json-render</a></p>
+<p class="src">右の JSON は、<a href="https://github.com/vercel-labs/json-render" target="_blank">github.com/vercel-labs/json-render</a> の README にある例</p>
 
 ::right::
 
@@ -442,7 +442,9 @@ flowchart LR
 
 # ディレクトリ構成
 
-<div class="grid grid-cols-5 gap-6 mt-4 items-start">
+<p class="mt-2 text-base">サンプルとして、tsugiki という名前で描画基盤とアンケートアプリを作った場合</p>
+
+<div class="grid grid-cols-5 gap-6 mt-3 items-start">
 <div class="col-span-3">
 
 ```txt
@@ -450,12 +452,12 @@ packages/
 ├─ tsugiki-catalog/     AI が読むカタログ（Zod）
 ├─ tsugiki-core/
 │  ├─ table.ts          ブロックと HTML 要素の対応表
-│  ├─ parseBlocks.ts    AI の JSON → 検証 → hast
-│  ├─ parseHtml.ts      HTML → 検証 → hast
-│  ├─ printHtml.ts      hast → HTML の文字列
-│  └─ expandTree.ts     hast → hast（描画用に展開）
-├─ tsugiki-theme/       ブロックごとの見た目
-└─ tsugiki-vue/         hast → Vue の要素
+│  ├─ parseBlocks.ts    AI の JSON → 検証 → 保存する木
+│  ├─ parseHtml.ts      HTML → 検証 → 保存する木
+│  ├─ printHtml.ts      保存する木 → HTML の文字列
+│  └─ expandTree.ts     保存する木 → 描画する木（展開）
+├─ tsugiki-registry/    ブロックごとの見た目の表
+└─ tsugiki-vue/         描画する木 → Vue の要素
 apps/
 └─ questionnaire/       アンケート作成の画面（デモ）
 ```
@@ -466,10 +468,10 @@ apps/
 - **書き手と木のあいだ**
   - catalog と、core の parse
 - **木と描画先のあいだ**
-  - core の expandTree と、theme
+  - core の expandTree と、registry
 - **描画先**
-  - vue
-- catalog、core、theme は<br>**Vue に依存しない**
+  - vue（renderer にあたる）
+- catalog、core、registry は<br>**Vue に依存しない**
 
 </div>
 </div>
@@ -480,61 +482,71 @@ apps/
 
 ---
 
-# 保存する木を、HTML の AST（hast）にする
+# hast とは: HTML を表す AST
 
-<p class="mt-4 text-lg">保存する木に <strong>hast</strong> を使う。hast は HTML を表す AST の仕様で、unified のパッケージが共通して扱う。</p>
+<div class="grid grid-cols-5 gap-6 mt-4 items-start">
+<div class="col-span-2">
+<div class="text-base tight">
 
-<p class="mt-4 text-base" style="color: var(--dt-text-muted);">hast を選んだ理由</p>
+- **H**ypertext **A**bstract **S**yntax **T**ree。<br>HTML を、木の形のデータで表す仕様
+- ノードは `element` と `text` が中心
+  - `element` は `tagName`、`properties`、`children` を持つ
+- HTML の文字列や、React や Vue の要素に変換するパッケージがある
+- tsugiki では「**保存する木**」に使う
 
-<div class="flow mt-1">
-  <div>
-    <p class="who">手で書いた HTML</p>
-    <p class="what">HTML の文字列</p>
-  </div>
-  <span class="lbl"><span>既存のパーサで<br>そのまま木にできる</span><ph-arrow-right /><ph-arrow-left /><span>HTML の文字列に<br>戻せる</span></span>
-  <div class="hot">
-    <p class="who">hast</p>
-    <p class="what">保存する木</p>
-  </div>
-  <span class="lbl"><span>変換する処理が<br>既存のパッケージにある</span><ph-arrow-right /></span>
-  <div>
-    <p class="who">React や Vue の要素</p>
-    <p class="what">描画に使う</p>
-  </div>
 </div>
+<a href="https://github.com/syntax-tree/hast" target="_blank"><img :src="$public('/ogp-hast.png')" class="ogp" alt="GitHub の syntax-tree/hast。Hypertext Abstract Syntax Tree format" /></a>
+</div>
+<div class="col-span-3">
 
-<div class="mt-6 text-lg">
+**HTML**
 
-- AI の出力も、独自の JSON のまま保存せず、**標準の HTML 要素として**木に入れる
-  - たとえば `textbox` という部品（ブロック）は、`<input type="text">` として木に入る
+```html
+<label>お名前<input type="text" name="name" required></label>
+```
 
+**hast**（位置の情報などは省いた）
+
+```js
+{
+  type: "root",
+  children: [{
+    type: "element", tagName: "label", properties: {},
+    children: [
+      { type: "text", value: "お名前" },
+      {
+        type: "element", tagName: "input",
+        properties: { type: "text", name: "name", required: true },
+        children: []
+      }
+    ]
+  }]
+}
+```
+
+</div>
 </div>
 
 <style>
-.flow { align-items: center; }
-.flow .who { font-size: 1rem; white-space: nowrap; }
+.slidev-code, .slidev-code * { font-size: 10.5px !important; line-height: 1.45 !important; }
+.ogp { display: block; width: 13rem; margin-top: 0.8rem; border: 1px solid var(--dt-border); border-radius: 10px; box-shadow: var(--dt-shadow-card); }
 </style>
 
 ---
 
 # 2 人の書き手の出力が、同じ木になる
 
-<div class="grid grid-cols-3 gap-3 mt-4">
+<div class="tri-grid wide-right mt-3">
 <div>
 
 **HTML を書く人**
 
 ```html
 <label>お名前<input
-  type="text"
-  name="name"
-  required></label>
+  type="text" name="name" required></label>
 ```
 
-</div>
-<div>
-
-**AI**
+**AI**（カタログに沿った JSON）
 
 ```json
 {
@@ -542,17 +554,19 @@ apps/
   "props": {},
   "children": [
     "お名前",
-    {
-      "block": "textbox",
-      "props": {
-        "name": "name",
-        "required": true
-      }
-    }
+    { "block": "textbox",
+      "props": { "name": "name", "required": true } }
   ]
 }
 ```
 
+</div>
+<div class="tri">
+<SketchDefs />
+<svg class="sk" style="height: 4.4rem" viewBox="0 0 60 80" role="img" aria-label="どちらも、検証して同じ木に変換する">
+<g class="sk-ink" filter="url(#sketch)"><g class="sk-hot"><path style="fill: var(--dt-accent-soft)" d="M12 10 L50 40 L12 70 Z" /></g></g>
+</svg>
+<p class="sk-hand">検証して<br>変換する</p>
 </div>
 <div>
 
@@ -568,11 +582,7 @@ apps/
     {
       type: "element",
       tagName: "input",
-      properties: {
-        type: "text",
-        name: "name",
-        required: true
-      },
+      properties: { type: "text", name: "name", required: true },
       children: []
     }
   ]
@@ -582,21 +592,22 @@ apps/
 </div>
 </div>
 
-<p class="mt-2 text-base">どちらの経路でも、同じ形の hast を保存する。</p>
+<p class="mt-3 text-base">どちらの経路でも、同じ形の hast になる。<strong>保存するのはこの木だけ</strong>で、AI の JSON は保存しない。</p>
+
+<p class="src">試作では、木をメモリに持つだけで、データベースには書いていない</p>
 
 <style>
 .slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
 </style>
 
 ---
-layout: two-cols
----
 
 # カタログと、HTML 要素との対応表
 
-::left::
+<div class="grid grid-cols-2 gap-5 mt-3">
+<div>
 
-**tsugiki-catalog**（AI が読む）
+**tsugiki-catalog**（AI に渡す。AI の JSON を検証する）
 
 ```ts
 export const TextboxBlockSchema = z.object({
@@ -607,21 +618,12 @@ export const TextboxBlockSchema = z.object({
     required: z.boolean().default(false),
   }),
 });
-
-export const LabelBlockSchema = z.object({
-  block: z.literal('label'),
-  props: NoPropsSchema,
-  // 文言は props ではなく、子のテキストとして持つ
-  children: z.array(z.union([
-    TextSchema, TextboxBlockSchema,
-    CheckboxBlockSchema, SelectBlockSchema,
-  ])),
-});
 ```
 
-::right::
+</div>
+<div>
 
-**tsugiki-core**（ブロック名 ⇄ HTML 要素）
+**tsugiki-core**（ブロック名 → HTML 要素の対応表）
 
 ```ts
 export const BLOCK_ELEMENTS:
@@ -631,22 +633,36 @@ export const BLOCK_ELEMENTS:
     fixedProperties: { type: 'text' },
     propsSchema: TextboxBlockSchema.shape.props,
   },
-  checkbox: {
-    tagName: 'input',
-    fixedProperties: { type: 'checkbox' },
-    propsSchema: CheckboxBlockSchema.shape.props,
-  },
-  card: {
-    tagName: 'tsugiki-card',
-    fixedProperties: {},
-    propsSchema: CardBlockSchema.shape.props,
-  },
   // …
 };
 ```
 
+</div>
+</div>
+
+<div class="flow mt-3 conv">
+  <div>
+    <p class="who">AI の JSON<span class="pill line">保存しない</span></p>
+    <p class="what"><code>{ "block": "textbox", "props": { "name": "name" } }</code></p>
+  </div>
+  <span class="lbl"><span>カタログで検証し、<br>対応表で置き換える</span><ph-arrow-right /></span>
+  <div class="hot">
+    <p class="who">保存する木（hast）<span class="pill solid">保存する</span></p>
+    <p class="what"><code>&lt;input type="text" name="name"&gt;</code></p>
+  </div>
+</div>
+
+<p class="mt-3 text-base">カタログと対応表は<strong>コード</strong>で、保存するデータではない。保存するのは、変換を済ませた木だけである。</p>
+
 <style>
 .slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
+.conv { align-items: center; }
+.conv > div { flex: 2.6; padding: 0.6rem 0.8rem; }
+.conv .lbl { flex: 1; }
+.conv .what { white-space: nowrap; }
+.conv .who { font-size: 1rem; }
+.conv .who .pill { margin-left: 0.6rem; font-size: 0.7rem; vertical-align: middle; }
+.conv .what code { font-size: 0.7rem; }
 </style>
 
 ---
@@ -721,9 +737,10 @@ parseHtml(editedHtml);   // 人が直した HTML を検証して、hast にす�
 
 - AI への指示と生成のやり直しを繰り返す代わりに、**人が HTML を直接直せる**
 - 木を HTML の文字列にして、もう一度木に戻すと、**元と同じ木になる**（テストで確かめた）
-- ここで直せるのは **HTML を書ける人**である。書けない人が直す経路（GUI の書き手）は、まだ作っていない
 
 </div>
+
+<p class="src">ここで直せるのは HTML を書ける人である。書けない人が直す経路（GUI の書き手）は、まだ作っていない</p>
 
 <style>
 .flow { gap: 0.4rem; }
@@ -734,32 +751,56 @@ parseHtml(editedHtml);   // 人が直した HTML を検証して、hast にす�
 </style>
 
 ---
-layout: two-cols
----
 
-# 複数の要素からなる部品は、カスタム要素 1 つで保存する
+# 見た目は、描画の直前に registry で決める
 
-::left::
+<div class="tri-grid three mt-3">
+<div>
 
 **保存する木**（書き手が見る）
 
 ```html
 <tsugiki-card title="基本情報">
   <label>お名前<input
-    type="text" name="name"></label>
+    type="text"
+    name="name"></label>
 </tsugiki-card>
 ```
 
-<div class="mt-2 text-sm tight">
+</div>
+<div class="tri">
+<SketchDefs />
+<svg class="sk" style="height: 3rem" viewBox="0 0 60 80" role="img" aria-label="registry を使って展開する">
+<g class="sk-ink" filter="url(#sketch)"><g class="sk-hot"><path style="fill: var(--dt-accent-soft)" d="M12 10 L50 40 L12 70 Z" /></g></g>
+</svg>
+</div>
+<div>
 
-- 書き手から見ると、**1 つのブロックは 1 つの要素**である
-- カスタム要素も HTML の構文で書けるので、人が開いて直せる
+**tsugiki-registry**
+
+```ts
+// ブロック名 → 見た目
+export const blockViews = {
+  // クラスを足す
+  label, textbox,
+  // 別の要素に置き換える
+  card: expandCard,
+  // …
+};
+
+// 描画の直前に展開する
+expandTree(tree, blockViews);
+```
 
 </div>
+<div class="tri">
+<svg class="sk" style="height: 3rem" viewBox="0 0 60 80" role="img" aria-label="描画する木になる">
+<g class="sk-ink" filter="url(#sketch)"><g class="sk-hot"><path style="fill: var(--dt-accent-soft)" d="M12 10 L50 40 L12 70 Z" /></g></g>
+</svg>
+</div>
+<div>
 
-::right::
-
-**描画する木**（描画の直前に展開する）
+**描画する木**（保存しない）
 
 ```html
 <section class="card" role="group"
@@ -771,212 +812,18 @@ layout: two-cols
 </section>
 ```
 
-<div class="mt-2 text-sm tight">
+</div>
+</div>
 
-- 展開は **hast を受け取って hast を返す関数**で、React にも Vue にも依存しない
-- 展開した木は**保存しない**
-  - 保存すると、人が開いた HTML にクラスや描画用の要素が出てしまう
+<div class="mt-4 text-base tight">
+
+- 展開は、**木を受け取って木を返す関数**である。React にも Vue にも依存しない
+- 展開した木は**保存しない**。保存すると、人が開いた HTML にクラスや描画用の要素が出てしまう
+- 描画する処理は、展開した木を Vue の要素に変換するだけで、**ブロックの種類を見ない**
 
 </div>
 
-<style>
-.slidev-code, .slidev-code * { font-size: 11px !important; line-height: 1.5 !important; }
-</style>
-
----
-layout: two-cols
----
-
-# 見た目は、木から木への展開で決める
-
-::left::
-
-**tsugiki-core**（展開のしかたの型）
-
-```ts
-type BlockExpander =
-  (element: Element) => ElementContent;
-// 文字列はクラスを足す。関数は別の要素に置き換える
-type BlockView = string | undefined | BlockExpander;
-```
-
-**tsugiki-theme**（ブロックごとの見た目の表）
-
-```ts
-export const blockViews:
-  Record<BlockName, BlockView> = {
-  heading, paragraph, label,
-  textbox, checkbox, select,
-  option: undefined,
-  button: expandButton,
-  card: expandCard,
-};
-```
-
-::right::
-
-**card の展開**
-
-```ts
-const expandCard: BlockExpander = (element) => ({
-  type: 'element',
-  tagName: 'section',
-  properties: {
-    className: [card],
-    role: 'group',
-    ariaLabel: String(element.properties.title),
-  },
-  children: [
-    {
-      type: 'element',
-      tagName: 'h3',
-      properties: { className: [cardTitle] },
-      children: [{
-        type: 'text',
-        value: String(element.properties.title),
-      }],
-    },
-    ...element.children, // 子は展開を済ませてある
-  ],
-});
-```
-
-<style>
-.slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
-</style>
-
----
-layout: two-cols
----
-
-# 描画する処理は、木を要素に変換するだけ
-
-::left::
-
-**tsugiki-vue**（中心の処理）
-
-```ts
-import { toJsxRuntime } from 'hast-util-to-jsx-runtime';
-import { Fragment, jsx, jsxs } from 'vue/jsx-runtime';
-
-export const renderTree = (tree: Root): VNode =>
-  toJsxRuntime(tree, {
-    Fragment,
-    jsx, // 実物は、Vue の Fragment 向けの調整を 1 つ挟む
-    jsxs,
-    elementAttributeNameCase: 'html',
-  });
-
-export const TsugikiTree = defineComponent(
-  (props: { tree: Root }) =>
-    () => renderTree(props.tree),
-  { props: ['tree'] },
-);
-```
-
-::right::
-
-**アプリ側**
-
-```ts
-// 保存する木
-const tree = ref<Root>(initialTree);
-
-// 描画の直前に展開する。保存はしない
-const expandedTree = computed(() =>
-  expandTree(tree.value, blockViews));
-```
-
-```html
-<TsugikiTree :tree="expandedTree" />
-```
-
-<div class="mt-2 text-sm tight">
-
-- 展開を済ませた木には、**標準の HTML 要素しか残らない**
-- 描画する処理に、ブロックの名前は出てこない
-
-</div>
-
-<style>
-.slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
-</style>
-
----
-
-# 描画先について、確かめたのは Vue まで
-
-<p class="mt-4 text-lg">描画する処理は、<strong>ブロックごとのコンポーネントを持たない</strong>。React で同じことができるかは、まだ確かめていない。</p>
-
-<div class="grid grid-cols-2 gap-6 mt-3 text-base">
-  <div class="card">
-    <div class="card-head"><h3>Vue で描画する処理</h3><span class="pill solid">作った</span></div>
-    <p class="row"><ph-check-circle /><span><strong>ブロックの種類を見ない</strong></span></p>
-    <p class="row"><ph-check-circle /><span>ブロックごとのコンポーネントを持たない</span></p>
-    <p class="row"><ph-check-circle /><span>木の要素を足したり差し替えたりせずに、Vue の要素へ変換する</span></p>
-    <p class="row"><ph-flask /><span>木を HTML の文字列にして作った DOM と、Vue で描画した DOM が<strong>一致する</strong>ことを、jsdom の上のテストで確かめた</span></p>
-  </div>
-  <div class="card">
-    <div class="card-head"><h3>React で描画する処理</h3><span class="pill line">まだ作っていない</span></div>
-    <p class="row"><ph-flask /><span>JSX ランタイムを差し替えるだけでは足りないことだけ確かめた</span></p>
-    <p class="row"><ph-warning-circle class="ng" /><span><code>checked</code> を持つチェックボックスは、クリックしても React がチェックを元に戻す</span></p>
-    <p class="row"><ph-warning-circle class="ng" /><span><code>checked</code> を <code>defaultChecked</code> に読み替える処理が要る</span></p>
-  </div>
-</div>
-
----
-layout: two-cols
----
-
-# 操作は、名前だけを木に入れる
-
-::left::
-
-**木**（保存する）
-
-```html
-<button data-action="submit">送信する</button>
-<button data-action="reset">入力を消す</button>
-```
-
-**tsugiki-catalog**（操作の名前の一覧）
-
-```ts
-export const ActionNameSchema = z.enum(['submit', 'reset']);
-```
-
-<div class="mt-2 text-sm tight">
-
-- ボタンを押したときに実行する処理を、**操作**と呼ぶ
-- 木に関数を入れると、**保存することも、HTML として開くこともできなくなる**
-- カタログにない名前は、どちらの書き手が書いても受け取らない
-
-</div>
-
-::right::
-
-**アプリ側**（名前と処理の対応表と、つなぐ処理）
-
-```ts
-const actionHandlers: ActionHandlers = {
-  submit: (form) => { /* 回答を読む */ },
-  reset: (form) => { /* 入力を消す */ },
-};
-
-export const dispatchAction = (
-  event: Event,
-  handlers: ActionHandlers,
-): void => {
-  const { target, currentTarget: form } = event;
-  if (!(target instanceof Element)) return;
-  if (!(form instanceof HTMLFormElement)) return;
-  const name = ActionNameSchema.safeParse(
-    target.closest('[data-action]')
-      ?.getAttribute('data-action'),
-  );
-  if (name.success) handlers[name.data](form);
-};
-```
+<p class="src">描画を確かめたのは Vue だけ。React での描画は、まだ作っていない</p>
 
 <style>
 .slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
@@ -992,79 +839,19 @@ export const dispatchAction = (
 
 ---
 
-# 3 つのねらいは、どこまで届いたか
-
-<div class="mt-4 text-sm tbl">
-
-| ねらい | 試作でできたこと | まだできていないこと |
-| --- | --- | --- |
-| 書き手を 3 人にする | HTML を書く人と AI の出力が、**同じ木になる** | GUI の書き手 |
-| 人が開いて直す | AI が組んだ木を HTML で開き、直すと**同じ木に戻る** | HTML を書けない人が直す経路 |
-| 見た目を 1 か所で決める | 展開を 1 か所に書き、**Vue で描画できた** | React での描画 |
-
-</div>
-
-<p class="src">AI の経路は、AI が返す形の JSON を検証に通して確かめた。実際の API を呼んでは確かめていない</p>
-
-<p class="mt-6 text-lg">json-render は、逐次描画とデータバインディングを備えた実用のライブラリである。<br>tsugiki は個人の試作で、json-render を置き換えるものではない。</p>
-
----
-
-# まだ答えが出ていないこと
-
-<div class="qs mt-6">
-  <div class="card">
-    <p class="step-no">01</p>
-    <p class="step-title">GUI での見せ方</p>
-    <p class="step-body">HTML を書く人が足したレイアウト用の要素を、GUI でどう見せるかが決まっていない</p>
-  </div>
-  <div class="card">
-    <p class="step-no">02</p>
-    <p class="step-title">繰り返しの中の 1 件に対する操作</p>
-    <p class="step-body">「いいね」などを扱えない。どの 1 件に対する操作かを、木にどう持たせるかが決まっていない</p>
-  </div>
-  <div class="card">
-    <p class="step-no">03</p>
-    <p class="step-title">データの取得</p>
-    <p class="step-body">データを取得する処理と、操作のあとにデータを取り直して展開し直す処理がない</p>
-  </div>
-  <div class="card">
-    <p class="step-no">04</p>
-    <p class="step-title">状態を持つ部品</p>
-    <p class="step-body">どこに置くかが決まっていない。いまの部品は、どれも状態を持たない要素とクラスだけで描画できる</p>
-  </div>
-  <div class="card">
-    <p class="step-no">05</p>
-    <p class="step-title">見た目を変える属性</p>
-    <p class="step-body">HTML を書く人に、<code>class</code> のような属性をどこまで許すかが決まっていない</p>
-  </div>
-  <div class="card">
-    <p class="step-no">06</p>
-    <p class="step-title">木の保存と、カタログの変更</p>
-    <p class="step-body">木を永続化していない。カタログを変えたときに、保存済みの木をどう扱うかも決まっていない</p>
-  </div>
-</div>
-
----
-
 # まとめ
 
-<div class="steps mt-6">
-  <div>
-    <p class="step-no">01</p>
-    <p class="step-title">書き手に <strong>AI が加わった</strong></p>
-    <p class="step-body">「ユーザーが決める UI」の書き手は、GUI で並べる人、HTML を書く人、AI の 3 人になった</p>
-  </div>
-  <div>
-    <p class="step-no">02</p>
-    <p class="step-title">AI の出力は<strong>制限して受け取る</strong></p>
-    <p class="step-body">何が出るかを抑える手段なしに、AI の出力を本番には出せない。json-render は、catalog、registry、renderer に分けることでこの問題を解いた</p>
-  </div>
-  <div>
-    <p class="step-no">03</p>
-    <p class="step-title"><strong>保存する木を 1 本</strong>にする</p>
-    <p class="step-body">書き手ごとの違いは、木に入れる前の検証までに収める。描画先ごとの違いは、木を展開したあとの変換だけにする（確かめたのは Vue だけ）。木を HTML の AST にすると、AI が組んだ画面を人が開いて直せる</p>
-  </div>
+<div class="mt-8 text-lg summary">
+
+- Generative UI はさらに広がり、「ユーザー（中間事業者）が決める UI」の**書き手にも AI が加わっていく**
+- ただしビジネス上、AI に UI を丸投げするのは難しく、「**人の手**」が介在するケースはまだ続きそう
+- そのとき、AI と人の双方をつなぐ、検証と変換の「**描画基盤**」が重要になる
+- ビジネス固有の事情を取り入れた **AST を中間表現として保存**すると、描画先を選ばずに済む
+
 </div>
 
-<div class="callout" style="max-width: 100%; margin-top: 2rem;"><span class="ico"><ph-tree-structure /></span><p>「だれが書いても同じ木になるか」で、システム境界を考えよう</p></div>
+<MessageBox>リッチな UI を「どの形式で表現して、保存するか」。<br>人の手が残るなら、中間表現から設計しよう</MessageBox>
+
+<style>
+.summary li { margin: 0.7rem 0 !important; line-height: 1.7 !important; }
+</style>

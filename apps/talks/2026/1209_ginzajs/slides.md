@@ -667,175 +667,59 @@ export const BLOCK_ELEMENTS:
 
 ---
 
-# どちらの書き手の出力も、カタログで制限する
-
-<div class="grid grid-cols-2 gap-4 mt-6 rules">
-  <div class="card">
-    <div class="card-head"><span class="ico"><ph-sparkle /></span><h3>AI</h3></div>
-    <p class="row"><span>渡すのは<strong>カタログだけ</strong><small>使ってよいブロックと属性を Zod で定めたもの</small></span></p>
-    <p class="row"><span>カタログから、ブロックの種類と props を選ぶ</span></p>
-    <p class="row"><span>スキーマから 1 か所でも外れた出力</span><span class="pill solid">木全体を受け取らない</span></p>
-  </div>
-  <div class="card">
-    <div class="card-head"><span class="ico"><ph-code /></span><h3>HTML を書く人</h3></div>
-    <p class="row"><span>カタログのブロックと、レイアウト用の要素<small>許可したのは <code>div</code>、<code>strong</code> など</small></span><span class="pill soft">使える</span></p>
-    <p class="row"><span>許可していない要素<small><code>script</code> など</small></span><span class="pill solid">木全体を受け取らない</span></p>
-    <p class="row"><span>スキーマにない属性<small><code>onclick</code>、<code>style</code> など</small></span><span class="pill line">捨てる</span></p>
-  </div>
-</div>
-
-<p class="mt-6 text-lg">人は AI より自由に書けてよい。ただし、<strong>木に入るもの</strong>は同じカタログで制限する。</p>
-
-<style>
-.slidev-layout .card p.row { margin-top: 0.7rem; align-items: center; font-size: 0.9rem; }
-.pill { font-size: 0.75rem; }
-.row small { display: block; font-size: 0.8rem; color: var(--dt-text-muted); }
-</style>
-
----
-
-# AI が組んで、人が直す
-
-<div class="flow mt-4">
-  <div>
-    <p class="who">AI に頼む</p>
-    <p class="what">JSON が返る</p>
-  </div>
-  <span>→</span>
-  <div class="hot">
-    <p class="who">木にする</p>
-    <p class="what">hast として持つ</p>
-  </div>
-  <span>→</span>
-  <div>
-    <p class="who">HTML で開く</p>
-    <p class="what">木を文字列に戻す</p>
-  </div>
-  <span>→</span>
-  <div>
-    <p class="who">人が直す</p>
-    <p class="what">HTML を検証する</p>
-  </div>
-  <span>→</span>
-  <div class="hot">
-    <p class="who">同じ木に戻る</p>
-    <p class="what">木は 1 本のまま</p>
-  </div>
-</div>
-
-<div class="mt-4"></div>
-
-```ts
-type TreeResult = { ok: true; tree: Root } | { ok: false; message: string };
-
-parseBlocks(aiJson);     // AI の JSON を検証して、hast にする
-printHtml(tree);         // hast を HTML の文字列にする（人が開く）
-parseHtml(editedHtml);   // 人が直した HTML を検証して、hast にする
-```
-
-<div class="mt-2 text-base tight">
-
-- AI への指示と生成のやり直しを繰り返す代わりに、**人が HTML を直接直せる**
-- 木を HTML の文字列にして、もう一度木に戻すと、**元と同じ木になる**（テストで確かめた）
-
-</div>
-
-<p class="src">ここで直せるのは HTML を書ける人である。書けない人が直す経路（GUI の書き手）は、まだ作っていない</p>
-
-<style>
-.flow { gap: 0.4rem; }
-.flow > div { padding: 0.9rem 0.4rem; }
-.flow .who { font-size: 1rem; white-space: nowrap; }
-.flow .what { font-size: 0.75rem; white-space: nowrap; }
-.slidev-code, .slidev-code * { font-size: 11px !important; line-height: 1.6 !important; }
-</style>
-
----
-
-# 見た目は、描画の直前に registry で決める
-
-<div class="tri-grid three mt-3">
-<div>
-
-**保存する木**（書き手が見る）
-
-```html
-<tsugiki-card title="基本情報">
-  <label>お名前<input
-    type="text"
-    name="name"></label>
-</tsugiki-card>
-```
-
-</div>
-<div class="tri">
-<SketchDefs />
-<svg class="sk" style="height: 3rem" viewBox="0 0 60 80" role="img" aria-label="registry を使って展開する">
-<g class="sk-ink" filter="url(#sketch)"><g class="sk-hot"><path style="fill: var(--dt-accent-soft)" d="M12 10 L50 40 L12 70 Z" /></g></g>
-</svg>
-</div>
-<div>
-
-**tsugiki-registry**
-
-```ts
-// ブロック名 → 見た目
-export const blockViews = {
-  // クラスを足す
-  label, textbox,
-  // 別の要素に置き換える
-  card: expandCard,
-  // …
-};
-
-// 描画の直前に展開する
-expandTree(tree, blockViews);
-```
-
-</div>
-<div class="tri">
-<svg class="sk" style="height: 3rem" viewBox="0 0 60 80" role="img" aria-label="描画する木になる">
-<g class="sk-ink" filter="url(#sketch)"><g class="sk-hot"><path style="fill: var(--dt-accent-soft)" d="M12 10 L50 40 L12 70 Z" /></g></g>
-</svg>
-</div>
-<div>
-
-**描画する木**（保存しない）
-
-```html
-<section class="card" role="group"
-  aria-label="基本情報">
-  <h3 class="card-title">基本情報</h3>
-  <label class="label">お名前<input
-    class="textbox"
-    type="text" name="name"></label>
-</section>
-```
-
-</div>
-</div>
-
-<div class="mt-4 text-base tight">
-
-- 展開は、**木を受け取って木を返す関数**である。React にも Vue にも依存しない
-- 展開した木は**保存しない**。保存すると、人が開いた HTML にクラスや描画用の要素が出てしまう
-- 描画する処理は、展開した木を Vue の要素に変換するだけで、**ブロックの種類を見ない**
-
-</div>
-
-<p class="src">描画を確かめたのは Vue だけ。React での描画は、まだ作っていない</p>
-
-<style>
-.slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
-</style>
-
----
-
 # デモ: アンケート作成ツール
 
 <div class="placeholder mt-4">
   <p>TODO: デモの動画かスクリーンショット<br>（AI への依頼文 / HTML の編集欄 / プレビュー / 保存している hast の 4 つを並べた画面）</p>
 </div>
+
+---
+
+# この設計のメリット
+
+<div class="merit-grid mt-2">
+<div>
+<SketchDefs />
+<svg class="sk" style="height: 19rem" viewBox="0 0 440 310" role="img" aria-label="AI が組んだものをカタログで検証して木に入れる。木を HTML で開き、人が直すと、同じ検証を通って同じ木に戻る">
+<g class="sk-ink" filter="url(#sketch)">
+<g transform="translate(70 66) scale(0.9)"><use href="#sk-ai" /></g>
+<path d="M104 66 C132 58 172 58 206 66 M196 59 L207 66 L197 74" />
+<circle class="sk-blob" cx="252" cy="70" r="40" />
+<g class="sk-hot"><path d="M248 58 L237 78 M256 58 L267 78" /><circle class="sk-paper" cx="252" cy="52" r="7.5" /><circle class="sk-paper" cx="233" cy="85" r="7.5" /><circle class="sk-paper" cx="271" cy="85" r="7.5" /></g>
+<path d="M294 92 C324 112 340 150 342 192 M335 182 L342 193 L349 182" />
+<g transform="translate(342 228) scale(1.3)"><use href="#sk-laptop" /></g>
+<path d="M300 238 C260 250 212 250 168 238 M179 231 L167 238 L179 246" />
+<use href="#sk-person" x="130" y="232" />
+<path d="M138 198 C150 160 180 122 212 102 M201 102 L213 101 L208 112" />
+</g>
+<text class="sk-name" x="70" y="118" text-anchor="middle">AI が組む</text>
+<text class="sk-note sk-accent" x="156" y="44" text-anchor="middle">カタログで検証</text>
+<text class="sk-name sk-accent" x="252" y="134" text-anchor="middle">保存する木</text>
+<text class="sk-name" x="342" y="274" text-anchor="middle">HTML で開く</text>
+<text class="sk-name" x="130" y="282" text-anchor="middle">人が直す</text>
+<text class="sk-note sk-accent" x="150" y="150" text-anchor="end">カタログで検証</text>
+<text class="sk-note" x="246" y="196" text-anchor="middle">木は 1 本のまま</text>
+</svg>
+</div>
+<div class="text-lg merit-list">
+
+- **カタログ制御**
+  - AI の出力も、人が書いた HTML も、同じカタログで検証して木に入れる
+  - 画面に何が出るかを、プロダクトの側で決められる
+- **AI が組んだものを人が直せる**
+  - 木を HTML として開き、直すと同じ木に戻る
+  - 「なんか違うな」のたびに頼み直さなくてよい
+
+</div>
+</div>
+
+<p class="src">ここで直せるのは HTML を書ける人である。書けない人が直す経路（GUI の書き手）は、まだ作っていない</p>
+
+<style>
+.merit-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.merit-list > ul > li { margin: 0.9rem 0 !important; }
+.merit-list li li { margin: 0.3rem 0 !important; font-size: 1rem; line-height: 1.6 !important; }
+</style>
 
 ---
 

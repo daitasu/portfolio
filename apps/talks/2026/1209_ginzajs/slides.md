@@ -1,6 +1,8 @@
 ---
 theme: ../../themes/daitasu
 colorSchema: light
+themeConfig:
+  motif: snow
 title: "「ユーザーが決める UI」の書き手に AI が加わった ~ 書き手も描画先も選ばない、1 本の木の設計 ~"
 description: "2026年12月9日 「Ginza.js#13」における登壇資料です。"
 talk:
@@ -12,7 +14,7 @@ fonts:
   mono: JetBrains Mono
   weights: "300,400,500,700"
 layout: cover
-dino: false
+dino: /daitasaurus-winter.webp
 ---
 
 # 「ユーザーが決める UI」の<br>書き手に AI が加わった
@@ -22,6 +24,16 @@ dino: false
   <span class="cover-by">@daitasu</span>
 </div>
 
+<style>
+:global(.slidev-layout.cover .dino-img) {
+  height: 18rem !important;
+  width: 18rem;
+  bottom: 1.5rem !important;
+  right: 1.5rem !important;
+  border-radius: 50%;
+  object-fit: cover;
+}
+</style>
 
 ---
 layout: intro
@@ -48,12 +60,13 @@ layout: intro
       <p class="ml-3">@daitasu</p>
     </div>
     <div>
-      <p>Favorite:</p>
-      <p class="ml-3">TypeScript, Onsen, Dinosaurs</p>
+        <p>Work:</p>
+        <p class="ml-3">コミュニティ SaaS の開発</p>
+        <p class="ml-3">主業務：Frontend 基盤のフルリプレイス</p>
     </div>
     <div>
       <p>Career:</p>
-      <p class="ml-3">SIer(2年)　→ Frontend (3年) → EM (4年) → IC</p>
+      <p class="ml-3">SIer(2年)　→ Frontend (3年) → EM (4.5年) → IC</p>
     </div>
     <div>
       <p>Community:</p>
@@ -256,7 +269,7 @@ layout: two-cols
 
 </div>
 
-<p class="src">右の JSON は、<a href="https://github.com/vercel-labs/json-render" target="_blank">github.com/vercel-labs/json-render</a> の README にある例</p>
+<p class="src">右上の JSON は、<a href="https://github.com/vercel-labs/json-render" target="_blank">github.com/vercel-labs/json-render</a> の README にある例。右下は、同じ spec を <a href="https://json-render.dev/docs/streaming" target="_blank">Streaming のドキュメント</a>の形式で書いたもの（value は省略）</p>
 
 ::right::
 
@@ -278,8 +291,18 @@ layout: two-cols
 }
 ```
 
+<p class="jp-label">配信時は <strong>JSON Patch</strong>（RFC 6902）を 1 行ずつ送る</p>
+
+```json
+{"op":"add","path":"/root","value":"card-1"}
+{"op":"add","path":"/elements/card-1","value":{…}}
+{"op":"add","path":"/elements/button-1","value":{…}}
+```
+
 <style>
-.slidev-code, .slidev-code * { font-size: 12px !important; line-height: 1.55 !important; }
+.slidev-code, .slidev-code * { font-size: 10.5px !important; line-height: 1.4 !important; }
+.slidev-layout .slidev-code { padding: 8px 14px !important; }
+.slidev-layout p.jp-label { margin: 0.5rem 0 0.3rem; font-size: 0.8rem; line-height: 1.4; }
 </style>
 
 ---
@@ -669,9 +692,10 @@ apps/
 
 # デモ: アンケート作成ツール
 
-<div class="placeholder mt-4">
-  <p>TODO: デモの動画かスクリーンショット<br>（AI への依頼文 / HTML の編集欄 / プレビュー / 保存している hast の 4 つを並べた画面）</p>
-</div>
+<SlidevVideo class="demo-video" autoplay autoreset="slide" controls loop muted playsinline :poster="$public('/demo-poster.webp')">
+  <source :src="$public('/demo.mp4')" type="video/mp4" />
+</SlidevVideo>
+<p class="demo-cap">① HTML を書き換える → ② AI に頼む（待ち時間はカット）｜左: 全画面　右: 保存している木（hast）の拡大</p>
 
 ---
 
@@ -712,8 +736,6 @@ apps/
 
 </div>
 </div>
-
-<p class="src">ここで直せるのは HTML を書ける人である。書けない人が直す経路（GUI の書き手）は、まだ作っていない</p>
 
 <style>
 .merit-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1.5rem; align-items: center; }

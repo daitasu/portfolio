@@ -78,3 +78,5 @@
 .tri { text-align: center; }
 .tri svg.sk { margin: 0 auto; }
 .slidev-layout .tri p { margin: 0; font-size: 0.85rem; line-height: 1.4; color: var(--dt-accent); }
+.demo-video { display: block; width: 100%; margin-top: 0.4rem; border: 1px solid var(--dt-border); border-radius: 10px; box-shadow: var(--dt-shadow-card); background: #fff; }
+.slidev-layout p.demo-cap { margin: 0.4rem 0 0; text-align: center; font-size: 0.9rem; line-height: 1.4; }

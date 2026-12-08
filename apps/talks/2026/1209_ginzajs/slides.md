@@ -1,0 +1,751 @@
+---
+theme: ../../themes/daitasu
+colorSchema: light
+themeConfig:
+  motif: snow
+title: "「ユーザーが決める UI」の書き手に AI が加わった ~ 書き手も描画先も選ばない描画基盤の設計 ~"
+description: "2026年12月9日 「Ginza.js#13」における登壇資料です。"
+talk:
+  date: "2026-12-09"
+  event: "Ginza.js#13"
+  eventUrl: ""
+fonts:
+  sans: Zen Kaku Gothic New
+  mono: JetBrains Mono
+  weights: "300,400,500,700"
+layout: cover
+dino: /daitasaurus-winter.webp
+---
+
+# 「ユーザーが決める UI」の<br>書き手に AI が加わった
+<p class="cover-sub">~ 書き手も描画先も選ばない描画基盤の設計 ~</p>
+<div>
+  <span class="cover-eyebrow">Ginza.js#13 ・ 2026.12.09</span>
+  <span class="cover-by">@daitasu</span>
+</div>
+
+<style>
+:global(.slidev-layout.cover .dino-img) {
+  height: 18rem !important;
+  width: 18rem;
+  bottom: 1.5rem !important;
+  right: 1.5rem !important;
+  border-radius: 50%;
+  object-fit: cover;
+}
+</style>
+
+---
+layout: intro
+---
+
+<div class="flex items-center gap-12">
+  <div>
+    <img src="https://avatars.githubusercontent.com/u/28728602" class="w-48 h-48 rounded-full" style="box-shadow: var(--dt-shadow-card); background: #fff;" />
+    <div class="mt-3 flex gap-3 items-end justify-center">
+      <div class="flex flex-col items-center">
+        <p>X</p>
+        <img :src="$public('/qrcode_x.com.png')" class="mt-1 rounded-1 h-24" />
+      </div>
+      <div class="flex flex-col items-center">
+        <p>Tachikawa.any</p>
+        <img :src="$public('/qrcode_discord.png')" class="mt-1 rounded-1 h-24" />
+      </div>
+    </div>
+  </div>
+  <div class="text-xl space-y-1.5">
+    <h2 class="!text-2xl">自己紹介</h2>
+    <div>
+      <p>Name:</p>
+      <p class="ml-3">@daitasu</p>
+    </div>
+    <div>
+        <p>Work:</p>
+        <p class="ml-3">BtoBtoC コミュニティ SaaS の開発</p>
+        <p class="ml-3">主業務：Frontend 基盤のフルリプレイス</p>
+    </div>
+    <div>
+      <p>Career:</p>
+      <p class="ml-3">SIer(2年)　→ Frontend (3年) → EM (4.5年) → IC</p>
+    </div>
+    <div>
+      <p>Community:</p>
+      <a class="ml-3" href="https://tachikawaany.connpass.com/" target="_blank">
+        Tachikawa.any
+      </a>
+      <a class="ml-3" href="https://gotanda--ts.connpass.com/" target="_blank">
+        五反田.ts
+      </a>
+      <a class="ml-3" href="https://2027.tskaigi.org/side-events/" target="_blank">
+        TSKaigi 27運営
+      </a>
+    </div>
+  </div>
+</div>
+
+---
+
+# プロダクトの UI は誰が決める？
+
+<div class="mt-2 mb-4 text-lg tight">
+
+- プロダクトは **開発者が決めた UI** をユーザーが使う
+- 一方、BtoBtoC のプロダクトでは、**中間事業者（クライアント）が UI を組む**場合もある
+
+</div>
+
+<div class="sk-row">
+<SketchDefs />
+<div class="sk-frame">
+<p class="sk-cap">開発者が決める UI</p>
+<svg class="sk" style="height: 16.4rem" viewBox="0 2 300 284" role="img" aria-label="開発者が UI を決めてプロダクトを作り、エンドユーザーが使う">
+<g class="sk-ink" filter="url(#sketch)">
+<circle class="sk-blob" cx="88" cy="40" r="35" />
+<g class="sk-hot"><use href="#sk-person" x="76" y="40" /><use href="#sk-laptop" x="99" y="52" /></g>
+<use href="#sk-arrow" x="88" y="80" />
+<use href="#sk-screen" x="88" y="150" /><rect class="sk-block" x="52" y="141" width="72" height="13" rx="2" /><rect class="sk-block" x="52" y="159" width="33" height="14" rx="2" /><rect class="sk-block" x="91" y="159" width="33" height="14" rx="2" />
+<use href="#sk-arrow" x="88" y="186" />
+<use href="#sk-people" x="88" y="255" />
+</g>
+<text class="sk-name" x="150" y="38">開発者</text><text class="sk-note sk-accent" x="150" y="60">UI を決めて、作る</text>
+<text class="sk-name" x="150" y="148">プロダクト</text><text class="sk-note" x="150" y="170">決まった UI を出す</text>
+<text class="sk-name" x="150" y="252">エンドユーザー</text><text class="sk-note" x="150" y="274">そのまま使う</text>
+</svg>
+</div>
+<div class="sk-frame hot">
+<p class="sk-cap">ユーザー（中間事業者）が決める UI<span class="sk-hand">← 今日の話</span></p>
+<svg class="sk" style="height: 16.4rem" viewBox="0 2 520 284" role="img" aria-label="開発者は UI を組む道具を作り、中間事業者がプロダクトの上で UI を組み、エンドユーザーが使う">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="76" y="40" /><use href="#sk-laptop" x="99" y="52" />
+<use href="#sk-arrow" x="88" y="80" />
+<use href="#sk-screen" x="88" y="150" /><g class="sk-hot"><rect class="sk-block" x="52" y="141" width="72" height="13" rx="2" /><rect class="sk-block" x="52" y="159" width="33" height="14" rx="2" /><rect class="sk-block sk-dash" x="91" y="159" width="33" height="14" rx="2" /></g>
+<use href="#sk-arrow" x="88" y="186" />
+<use href="#sk-people" x="88" y="255" />
+<circle class="sk-blob" cx="418" cy="128" r="40" />
+<g class="sk-hot"><use href="#sk-shop" x="433" y="130" /><use href="#sk-person" x="398" y="132" />
+<path d="M352 150 C330 144 300 156 262 150 M271 143 L261 150 L272 157" /><rect class="sk-block sk-dash" x="296" y="160" width="26" height="12" rx="2" /></g>
+</g>
+<text class="sk-name" x="150" y="38">開発者</text><text class="sk-note" x="150" y="60">UI を組む道具を作る</text>
+<text class="sk-name" x="150" y="148">プロダクト</text>
+<text class="sk-note sk-accent" x="307" y="134" text-anchor="middle">UI を組む</text>
+<text class="sk-name sk-accent" x="418" y="194" text-anchor="middle">中間事業者</text><text class="sk-sub sk-accent" x="418" y="214" text-anchor="middle">（クライアント）</text>
+<text class="sk-name" x="150" y="252">エンドユーザー</text><text class="sk-note" x="150" y="274">事業者が組んだ UI を使う</text>
+</svg>
+</div>
+</div>
+
+---
+
+# 事業者が UI を作る方法は 2 通り
+
+<div class="grid grid-cols-2 gap-6 mt-4 ways">
+  <div class="card">
+    <div class="card-head"><span class="ico"><ph-squares-four /></span><h3>GUI でブロックを組み立てる</h3></div>
+    <p>用意された部品を選んで並べる</p>
+    <p class="row"><ph-check-circle /><span>レイアウトが崩れにくい</span></p>
+    <p class="row"><ph-warning-circle class="ng" /><span><strong>作れる画面は、部品の組み合わせが基本</strong></span></p>
+    <p class="eg">例: WordPress のブロックエディタ、Shopify のテーマエディタ、Google Sites</p>
+    <figure class="shot"><img :src="$public('/shot-wp-blocks.png')" alt="WordPress のブロックエディタで、ブロックの一覧を開いた画面" /><figcaption>WordPress のブロックエディタ</figcaption></figure>
+  </div>
+  <div class="card">
+    <div class="card-head"><span class="ico"><ph-code /></span><h3>カスタム HTML を自分で書く</h3></div>
+    <p>HTML を自分で書いて、画面に埋め込む</p>
+    <p class="row"><ph-check-circle /><span>自由に作れる</span></p>
+    <p class="row"><ph-warning-circle class="ng" /><span><strong>HTML を書ける人が要る</strong></span></p>
+    <p class="eg">例: WordPress の「カスタム HTML」ブロック、Shopify の「カスタム Liquid」、Google Sites の埋め込みコード</p>
+    <figure class="shot"><img :src="$public('/shot-wp-html.png')" alt="WordPress の「カスタム HTML」ブロックで、HTML を書いている画面" /><figcaption>WordPress の「カスタム HTML」ブロック</figcaption></figure>
+  </div>
+</div>
+
+---
+
+# デザイン領域への AI 進出と Generative UI
+
+<p class="mt-3 text-lg">この 1〜2 年でデザイン領域に AI が進出し、AI が UI を動的に作る「<strong>Generative UI</strong>」も普及した。</p>
+
+<div class="collage">
+  <figure class="c1"><img :src="$public('/shot-claude-design.jpg')" alt="Claude Design の画面" /><figcaption><b>Claude Design</b><span>Anthropic</span></figcaption></figure>
+  <figure class="c2"><img :src="$public('/shot-cursor-design-mode.jpg')" alt="Cursor の Design Mode で、画面の要素を選んで指示している画面" /><figcaption><b>Design Mode</b><span>Cursor</span></figcaption></figure>
+  <figure class="c3"><img :src="$public('/shot-shopify-mcp-ui.jpg')" alt="Shopify の MCP UI で、会話の中にカートと商品の UI が出ている画面" /><figcaption><b>Generative UI</b><span>Shopify（MCP UI）</span></figcaption></figure>
+</div>
+
+<p class="src">画像: Anthropic「Introducing Claude Design by Anthropic Labs」／cursor.com/blog/design-mode／shopify.engineering/mcp-ui-breaking-the-text-wall</p>
+
+---
+layout: section
+---
+
+# UI の<span class="accent">書き手</span>が 3 人になった
+
+<div class="sk-row" style="margin-top: 2.2rem">
+<SketchDefs />
+<div class="sk-frame">
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 200 122" role="img" aria-label="GUI でブロックを並べる人">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="62" y="44" />
+<rect class="sk-block" x="94" y="22" width="52" height="13" rx="2" /><rect class="sk-block" x="94" y="41" width="23" height="14" rx="2" /><rect class="sk-block sk-dash" x="124" y="46" width="24" height="14" rx="2" />
+</g>
+<text class="sk-name" x="100" y="106" text-anchor="middle">GUI で並べる人</text>
+</svg>
+</div>
+<div class="sk-frame">
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 200 122" role="img" aria-label="HTML を書く人">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="84" y="42" /><use href="#sk-laptop" x="107" y="54" />
+</g>
+<text class="sk-name" x="100" y="106" text-anchor="middle">HTML を書く人</text>
+</svg>
+</div>
+<div class="sk-frame hot">
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 200 122" role="img" aria-label="AI">
+<g class="sk-ink" filter="url(#sketch)">
+<circle class="sk-blob" cx="100" cy="44" r="36" />
+<g class="sk-hot"><use href="#sk-ai" x="98" y="46" /></g>
+</g>
+<text class="sk-name sk-accent" x="100" y="106" text-anchor="middle">AI</text>
+</svg>
+</div>
+</div>
+
+---
+
+# Generative UI の課題
+
+<p class="mt-4 text-lg">AI に UI のコードを直接書かせると、<strong>何が出てくるかを制御できない</strong>。</p>
+
+<div class="sk-row" style="margin-top: 1.4rem">
+<SketchDefs />
+<div class="sk-frame">
+<svg class="sk" style="height: 7.4rem" viewBox="0 0 240 106" role="img" aria-label="同じ指示でも、生成するたびに画面の構成が変わる">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-screen" x="54" y="54" /><rect class="sk-block" x="18" y="45" width="72" height="13" rx="2" /><rect class="sk-block" x="18" y="63" width="33" height="14" rx="2" /><rect class="sk-block" x="57" y="63" width="33" height="14" rx="2" />
+<path d="M110 48 H130 M110 60 H130 M127 40 L113 68" />
+<use href="#sk-screen" x="186" y="54" /><rect class="sk-block" x="150" y="45" width="26" height="32" rx="2" /><rect class="sk-block" x="182" y="45" width="40" height="13" rx="2" /><rect class="sk-block" x="182" y="63" width="40" height="14" rx="2" />
+</g>
+</svg>
+<p class="sk-label">生成するたびに結果が変わる</p>
+</div>
+<div class="sk-frame">
+<svg class="sk" style="height: 7.4rem" viewBox="0 0 240 106" role="img" aria-label="1 つの画面の中で、部品のスタイルがばらばらになる">
+<g class="sk-ink" filter="url(#sketch)">
+<g transform="translate(120 54) scale(1.3)"><use href="#sk-screen" /><rect class="sk-block" x="-36" y="-9" width="32" height="13" rx="2" /><g class="sk-hot"><rect class="sk-block" x="4" y="-9" width="32" height="13" rx="6.5" /></g><rect class="sk-block sk-dash" x="-36" y="9" width="26" height="14" rx="2" /><rect class="sk-block" x="-2" y="8" width="30" height="12" rx="0" transform="rotate(8 13 14)" /></g>
+</g>
+</svg>
+<p class="sk-label">スタイルがそろわない</p>
+</div>
+<div class="sk-frame">
+<svg class="sk" style="height: 7.4rem" viewBox="0 0 240 106" role="img" aria-label="用意した部品の中に、用意していない部品が混ざる">
+<g class="sk-ink" filter="url(#sketch)">
+<g transform="translate(120 54) scale(1.3)"><use href="#sk-screen" /><rect class="sk-block" x="-36" y="-9" width="72" height="12" rx="2" /><rect class="sk-block" x="-36" y="8" width="30" height="15" rx="2" /><g class="sk-hot"><rect class="sk-block sk-dash" x="0" y="8" width="36" height="15" rx="2" /></g></g>
+</g>
+<text class="sk-name sk-accent" x="143" y="81" text-anchor="middle">?</text>
+</svg>
+<p class="sk-label">用意していない部品を作り出す</p>
+</div>
+</div>
+
+<div class="mt-6 text-base tight">
+
+- 事業者が作る画面は、**エンドユーザーがそのまま使う画面**
+- AIで**楽**は作りたいが、事業者基準の **「ブランド独自性」「デザイン品質の担保」** も条件となる
+
+</div>
+
+---
+layout: two-cols
+---
+
+# json-render というアプローチ
+
+::left::
+
+<div class="mt-4 text-base">
+
+- Vercel Labs の Generative UI フレームワーク
+- **AI → JSON → UI**
+  - AI に UI のコードは書かせない
+  - AI はスキーマに沿った **JSON（spec）だけ**を返す
+  - 描画する側は、用意した部品で JSON を描画する
+- 何を作るかは AI に任せ、描画は部品と規約で縛る
+
+</div>
+
+::right::
+
+```json
+{
+  "root": "card-1",
+  "elements": {
+    "card-1": {
+      "type": "Card",
+      "props": { "title": "Revenue" },
+      "children": ["button-1"]
+    },
+    "button-1": {
+      "type": "Button",
+      "props": { "label": "Refresh" },
+      "children": []
+    }
+  }
+}
+```
+
+<p class="jp-label">配信時は <strong>JSON Patch</strong>（RFC 6902）を 1 行ずつ送る</p>
+
+```json
+{"op":"add","path":"/root","value":"card-1"}
+{"op":"add","path":"/elements/card-1","value":{…}}
+{"op":"add","path":"/elements/button-1","value":{…}}
+```
+
+<style>
+.slidev-code, .slidev-code * { font-size: 10.5px !important; line-height: 1.4 !important; }
+.slidev-layout .slidev-code { padding: 8px 14px !important; }
+.slidev-layout p.jp-label { margin: 0.5rem 0 0.3rem; font-size: 0.8rem; line-height: 1.4; }
+</style>
+
+---
+layout: two-cols
+---
+
+# json-render の 3 つの要素
+
+::left::
+
+<div class="mt-4 text-base">
+
+- **catalog**（ガードレール）
+  - AI が使ってよい部品と props を Zod で定める
+  - AI に渡すプロンプトも catalog から作る
+- **registry**（UI 層の分離）
+  - 部品の名前を、コンポーネントの実体に対応づける
+  - AI には実体のコードを渡さない
+- **renderer**（描画基盤）
+  - spec を読み、registry の部品で描画する
+
+</div>
+
+::right::
+
+```tsx
+// catalog.ts
+export const catalog = defineCatalog(schema, {
+  components: {
+    Card: {
+      props: z.object({ title: z.string() }),
+      slots: ["default"],
+      description: "Container for grouping content",
+    },
+  },
+});
+
+// registry.tsx
+export const { registry } = defineRegistry(catalog, {
+  components: {
+    Card: ({ props, children }) => (
+      <div className="card">
+        <h3>{props.title}</h3>
+        {children}
+      </div>
+    ),
+  },
+});
+
+// 描画
+<Renderer spec={spec} registry={registry} />
+```
+
+<style>
+.slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
+</style>
+
+---
+
+# しかし、「事業者が組む UI」とは役割が違う
+
+<div class="mt-2 mb-4 text-sm tbl dense">
+
+|  | json-render | やりたいこと |
+| --- | --- | --- |
+| 書き手 | AI が、独自の JSON（spec）を書く | GUI、HTML、AI の **3 人** |
+| 人による修正 | コードへの書き出しは可能。人が仲介するものではない。 | AI が組んだ画面を**人が開いて直し**、同じ形式で保存する |
+
+</div>
+
+<div class="sk-row" style="margin-top: 1.1rem">
+<SketchDefs />
+<div class="sk-frame">
+<p class="sk-cap">json-render</p>
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 400 136" role="img" aria-label="ユーザーが頼み、AI が生成し、なんか違うなと思ったら、またユーザーが頼み直す">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="48" y="66" />
+<path d="M76 56 C104 42 140 32 172 28 M162 22 L173 28 L164 35" />
+<g transform="translate(198 28) scale(0.7)"><use href="#sk-ai" /></g>
+<path d="M346 34 C372 50 372 84 352 100 M363 100 L351 101 L355 90" />
+<rect class="sk-paper" x="196" y="90" width="150" height="30" rx="15" />
+<path d="M192 108 C150 118 100 110 74 90 M77 101 L73 89 L85 90" />
+</g>
+<text class="sk-name" x="48" y="30" text-anchor="middle">ユーザー</text>
+<text class="sk-name" x="222" y="35">AI による生成</text>
+<text class="sk-note" x="271" y="111" text-anchor="middle">なんか違うな〜</text>
+</svg>
+</div>
+<div class="sk-frame hot">
+<p class="sk-cap">やりたいこと</p>
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 400 136" role="img" aria-label="事業者が頼み、AI が生成し、ここだけ変えようと思った部分だけを GUI かカスタム HTML で直す">
+<g class="sk-ink" filter="url(#sketch)">
+<use href="#sk-person" x="48" y="66" />
+<path d="M76 56 C98 44 120 32 142 28 M132 22 L143 28 L134 35" />
+<g transform="translate(166 28) scale(0.7)"><use href="#sk-ai" /></g>
+<path d="M314 30 C330 32 338 42 339 54 M333 45 L339 55 L345 45" />
+<rect class="sk-paper" x="236" y="58" width="164" height="30" rx="15" />
+<g class="sk-hot"><path d="M340 92 C340 108 324 116 300 118 M310 124 L299 118 L308 111" />
+<path d="M100 122 C86 118 78 106 74 92 M70 102 L74 91 L83 99" /></g>
+</g>
+<text class="sk-name" x="48" y="30" text-anchor="middle">事業者</text>
+<text class="sk-name" x="190" y="35">AI による生成</text>
+<text class="sk-note" x="318" y="79" text-anchor="middle">ここが微妙</text>
+<text class="sk-sub sk-accent" x="200" y="108" text-anchor="middle">特定部分のみ</text><text class="sk-sub sk-accent" x="200" y="127" text-anchor="middle">GUI 変更 / カスタム HTML</text>
+</svg>
+</div>
+</div>
+
+<p class="text-base text-center mt-4">catalog、registry、renderer という分け方はそのまま使えるが、<br /><strong>書き手が複数</strong>という前提の<strong>統一描画基盤</strong>を作りたい</p>
+
+---
+layout: section
+---
+
+# <span class="accent">書き手</span>と<span class="accent">描画先</span>を選ばない<br>描画基盤を考えた
+
+---
+
+# 全体像: 書き手 → 共通の抽象構文木（AST）→ 描画先
+<div class="mt-6"></div>
+
+```mermaid {theme: 'neutral', scale: 0.635}
+flowchart LR
+  subgraph writers["書き手"]
+    G["GUI で並べる人"]
+    H["HTML を書く人"]
+    A["AI"]
+  end
+  C["カタログで検証"]
+  T[("保存する木<br/>hast（HTML の AST）")]
+  E["展開<br/>クラスを足し、<br/>独自の要素を<br/>標準の要素に置き換える"]
+  D[("描画する木<br/>標準の要素だけ")]
+  subgraph readers["描画先"]
+    V["Vue"]
+    R["React"]
+    S["HTML の文字列"]
+  end
+  G -.-> C
+  H -- "HTML" --> C
+  A -- "JSON" --> C
+  C --> T --> E --> D
+  D --> V
+  D -.-> R
+  D --> S
+```
+
+<p class="mt-4 text-lg text-center"><strong>書き手が違っても、保存するAST（hast）は同じ</strong>。描画する側は、どの書き手が作った木かを区別しない</p>
+
+---
+
+# hast とは: HTML を表す AST
+
+<div class="grid grid-cols-5 gap-6 mt-4 items-start">
+<div class="col-span-2">
+<div class="text-base tight">
+
+- **H**ypertext **A**bstract **S**yntax **T**ree。<br>HTML の AST フォーマットの 1 つ
+- ノードは `element` と `text` が中心
+- HTML の文字列や、React や Vue の要素に変換するパッケージがある
+
+</div>
+<a href="https://github.com/syntax-tree/hast" target="_blank"><img :src="$public('/ogp-hast.png')" class="ogp" alt="GitHub の syntax-tree/hast。Hypertext Abstract Syntax Tree format" /></a>
+</div>
+<div class="col-span-3">
+
+**HTML**
+
+```html
+<label>お名前<input type="text" name="name" required></label>
+```
+
+**hast**（位置の情報などは省いた）
+
+```js
+{
+  type: "root",
+  children: [{
+    type: "element", tagName: "label", properties: {},
+    children: [
+      { type: "text", value: "お名前" },
+      {
+        type: "element", tagName: "input",
+        properties: { type: "text", name: "name", required: true },
+        children: []
+      }
+    ]
+  }]
+}
+```
+
+</div>
+</div>
+
+<style>
+.slidev-code, .slidev-code * { font-size: 10.5px !important; line-height: 1.45 !important; }
+.ogp { display: block; width: 13rem; margin-top: 0.8rem; border: 1px solid var(--dt-border); border-radius: 10px; box-shadow: var(--dt-shadow-card); }
+</style>
+
+---
+
+# HTML と AI の出力が、同じ木になる
+
+<div class="tri-grid wide-right mt-3">
+<div>
+
+**HTML を書く人**
+
+```html
+<label>お名前<input
+  type="text" name="name" required></label>
+```
+
+**AI**（カタログに沿った JSON）
+
+```json
+{
+  "block": "label",
+  "props": {},
+  "children": [
+    "お名前",
+    { "block": "textbox",
+      "props": { "name": "name", "required": true } }
+  ]
+}
+```
+
+</div>
+<div class="tri">
+<SketchDefs />
+<svg class="sk" style="height: 4.4rem" viewBox="0 0 60 80" role="img" aria-label="どちらも、検証して同じ木に変換する">
+<g class="sk-ink" filter="url(#sketch)"><g class="sk-hot"><path style="fill: var(--dt-accent-soft)" d="M12 10 L50 40 L12 70 Z" /></g></g>
+</svg>
+<p class="sk-hand">検証して<br>変換する</p>
+</div>
+<div>
+
+**保存する木（hast）**
+
+```js
+{
+  type: "element",
+  tagName: "label",
+  properties: {},
+  children: [
+    { type: "text", value: "お名前" },
+    {
+      type: "element",
+      tagName: "input",
+      properties: { type: "text", name: "name", required: true },
+      children: []
+    }
+  ]
+}
+```
+
+</div>
+</div>
+
+<p class="mt-3 text-base">どちらの経路でも、同じ形の hast になる。<strong>保存するのはこの木だけ</strong>で、AI の JSON は保存しない。</p>
+
+<p class="src">今回のサンプルでは、木をメモリに持つだけで、データベースには書いていない</p>
+
+<style>
+.slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
+</style>
+
+---
+
+# カタログと、HTML 要素との対応表
+
+<div class="grid grid-cols-2 gap-5 mt-3">
+<div>
+
+**tsugiki-catalog**（AI に渡す。AI の JSON を検証する）
+
+```ts
+export const TextboxBlockSchema = z.object({
+  block: z.literal('textbox'),
+  props: z.object({
+    name: NameSchema,
+    placeholder: z.string().optional(),
+    required: z.boolean().default(false),
+  }),
+});
+```
+
+</div>
+<div>
+
+**tsugiki-core**（ブロック名 → HTML 要素の対応表）
+
+```ts
+export const BLOCK_ELEMENTS:
+  Record<BlockName, BlockElement> = {
+  textbox: {
+    tagName: 'input',
+    fixedProperties: { type: 'text' },
+    propsSchema: TextboxBlockSchema.shape.props,
+  },
+  // …
+};
+```
+
+</div>
+</div>
+
+<div class="flow mt-3 conv">
+  <div>
+    <p class="who">AI の JSON(中間spec)<span class="pill line">保存しない</span></p>
+    <p class="what"><code>{ "block": "textbox", "props": { "name": "name" } }</code></p>
+  </div>
+  <span class="lbl"><span>カタログで検証し、<br>対応表で置き換える</span><ph-arrow-right /></span>
+  <div class="hot">
+    <p class="who">保存する木（hast）<span class="pill solid">保存する</span></p>
+    <p class="what"><code class="hast">{ type: "element", tagName: "input",<br>&nbsp;&nbsp;properties: { type: "text", name: "name", … } }</code></p>
+  </div>
+</div>
+
+<p class="mt-3 text-base">カタログと対応表は<strong>コード</strong>で、保存するデータではない。</p>
+
+<style>
+.slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
+.conv { align-items: center; }
+.conv > div { flex: 2.6; padding: 0.6rem 0.8rem; }
+.conv .lbl { flex: 1; }
+.conv .what { white-space: nowrap; }
+.conv .who { font-size: 1rem; }
+.conv .who .pill { margin-left: 0.6rem; font-size: 0.7rem; vertical-align: middle; }
+.conv .what code { font-size: 10.5px; }
+.conv .what code.hast { display: inline-block; text-align: left; line-height: 1.5; }
+</style>
+
+---
+
+# ディレクトリ構成
+
+<p class="mt-2 text-base">サンプルとして、tsugiki という名前で描画基盤とアンケートアプリを作った場合</p>
+
+<div class="grid grid-cols-5 gap-6 mt-3 items-start">
+<div class="col-span-3">
+
+```txt
+packages/
+├─ tsugiki-catalog/     AI が読むカタログ（Zod）
+├─ tsugiki-core/
+│  ├─ table.ts          ブロックと HTML 要素の対応表
+│  ├─ parseBlocks.ts    AI の JSON → 検証 → 保存する木
+│  ├─ parseHtml.ts      HTML → 検証 → 保存する木
+│  ├─ printHtml.ts      保存する木 → HTML の文字列
+│  └─ expandTree.ts     保存する木 → 描画する木（展開）
+├─ tsugiki-registry/    ブロックごとの見た目の表
+└─ tsugiki-vue/         描画する木 → Vue の要素
+apps/
+└─ questionnaire/       アンケート作成の画面（デモ）
+```
+
+</div>
+<div class="col-span-2 text-base tight">
+
+- **書き手と木のあいだ**
+  - catalog と、core の parse
+- **木と描画先のあいだ**
+  - core の expandTree と、registry
+- **描画先**
+  - vue（renderer にあたる）
+- catalog、core、registry は<br>**Vue に依存しない**
+
+</div>
+</div>
+
+<style>
+.slidev-code, .slidev-code * { font-size: 11px !important; line-height: 1.6 !important; }
+</style>
+
+---
+
+# デモ: アンケート作成ツール
+
+<SlidevVideo class="demo-video" autoplay autoreset="slide" controls loop muted playsinline :poster="$public('/demo-poster.webp')">
+  <source :src="$public('/demo.mp4')" type="video/mp4" />
+</SlidevVideo>
+<p class="demo-cap">① HTML を書き換える → ② AI に頼む（待ち時間はカット）｜左: 全画面　右: 保存している木（hast）の拡大</p>
+
+---
+
+# この設計のメリット
+
+<div class="merit-grid mt-2">
+<div>
+<SketchDefs />
+<svg class="sk" style="height: 19rem" viewBox="0 0 440 310" role="img" aria-label="AI が組んだものをカタログで検証して木に入れる。木を HTML で開き、人が直すと、同じ検証を通って同じ木に戻る">
+<g class="sk-ink" filter="url(#sketch)">
+<g transform="translate(70 66) scale(0.9)"><use href="#sk-ai" /></g>
+<path d="M104 66 C132 58 172 58 206 66 M196 59 L207 66 L197 74" />
+<circle class="sk-blob" cx="252" cy="70" r="40" />
+<g class="sk-hot"><path d="M248 58 L237 78 M256 58 L267 78" /><circle class="sk-paper" cx="252" cy="52" r="7.5" /><circle class="sk-paper" cx="233" cy="85" r="7.5" /><circle class="sk-paper" cx="271" cy="85" r="7.5" /></g>
+<path d="M294 92 C324 112 340 150 342 192 M335 182 L342 193 L349 182" />
+<g transform="translate(342 228) scale(1.3)"><use href="#sk-laptop" /></g>
+<path d="M300 238 C260 250 212 250 168 238 M179 231 L167 238 L179 246" />
+<use href="#sk-person" x="130" y="232" />
+<path d="M138 198 C150 160 180 122 212 102 M201 102 L213 101 L208 112" />
+</g>
+<text class="sk-name" x="70" y="118" text-anchor="middle">AI が組む</text>
+<text class="sk-note sk-accent" x="156" y="44" text-anchor="middle">カタログで検証</text>
+<text class="sk-name sk-accent" x="252" y="134" text-anchor="middle">保存する木</text>
+<text class="sk-name" x="342" y="274" text-anchor="middle">HTML で開く</text>
+<text class="sk-name" x="130" y="282" text-anchor="middle">人が直す</text>
+<text class="sk-note sk-accent" x="150" y="150" text-anchor="end">カタログで検証</text>
+<text class="sk-note" x="246" y="196" text-anchor="middle">木は同じまま</text>
+</svg>
+</div>
+<div class="text-lg merit-list">
+
+- **カタログ制御**
+  - AI の出力も、人が書いた HTML も、同じカタログで検証して木に入れる
+  - 画面に何が出るかを、プロダクトの側で決められる
+- **AI が組んだものを人が直せる**
+  - 木を HTML として開き、直すと同じ木に戻る
+  - 「なんか違うな」のたびに頼み直さなくてよい
+
+</div>
+</div>
+
+<style>
+.merit-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.merit-list > ul > li { margin: 0.9rem 0 !important; }
+.merit-list li li { margin: 0.3rem 0 !important; font-size: 1rem; line-height: 1.6 !important; }
+</style>
+
+---
+
+# まとめ
+
+<div class="mt-8 text-lg summary">
+
+- Generative UI はさらに広がり、「ユーザー（事業者）が決める UI」の**書き手にも AI が加わっていく**
+- ただしビジネス上、AI に UI を丸投げするのは難しく、「**人の手**」が介在するケースはまだ続きそう
+- そのとき、AI と人の双方をつなぐ、検証と変換の「**描画基盤**」が重要になる
+- ビジネス固有の事情を取り入れた **AST を中間表現として保存**すると、描画先を選ばずに済む
+
+</div>
+
+<MessageBox>リッチな UI を「どの形式で表現して、保存するか」。<br>人の手が残るなら、中間表現から設計しよう</MessageBox>
+
+<style>
+.summary li { margin: 0.7rem 0 !important; line-height: 1.7 !important; }
+</style>

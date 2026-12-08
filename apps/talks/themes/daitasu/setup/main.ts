@@ -3,7 +3,7 @@ import { defineAppSetup } from "@slidev/types";
 
 export default defineAppSetup(({ app, router }) => {
   // headmatter の themeConfig を <html> のクラスにして、layouts.css で見た目を切り替える。
-  // palette: navy → dt-navy（ポートフォリオと同じネイビーのダーク）、motif: wind → dt-motif-wind（未指定は波）
+  // palette: navy → dt-navy（ポートフォリオと同じネイビーのダーク）、motif: wind / snow → dt-motif-wind / dt-motif-snow（未指定は波）
   const { palette, motif } = configs.themeConfig ?? {};
   if (palette === "navy") document.documentElement.classList.add("dt-navy");
   if (motif) document.documentElement.classList.add(`dt-motif-${motif}`);

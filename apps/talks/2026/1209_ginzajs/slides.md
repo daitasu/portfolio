@@ -3,7 +3,7 @@ theme: ../../themes/daitasu
 colorSchema: light
 themeConfig:
   motif: snow
-title: "「ユーザーが決める UI」の書き手に AI が加わった ~ 書き手も描画先も選ばない、1 本の木の設計 ~"
+title: "「ユーザーが決める UI」の書き手に AI が加わった ~ 書き手も描画先も選ばない描画基盤の設計 ~"
 description: "2026年12月9日 「Ginza.js#13」における登壇資料です。"
 talk:
   date: "2026-12-09"
@@ -18,7 +18,7 @@ dino: /daitasaurus-winter.webp
 ---
 
 # 「ユーザーが決める UI」の<br>書き手に AI が加わった
-<p class="cover-sub">~ 書き手も描画先も選ばない、1 本の木の設計 ~</p>
+<p class="cover-sub">~ 書き手も描画先も選ばない描画基盤の設計 ~</p>
 <div>
   <span class="cover-eyebrow">Ginza.js#13 ・ 2026.12.09</span>
   <span class="cover-by">@daitasu</span>
@@ -61,7 +61,7 @@ layout: intro
     </div>
     <div>
         <p>Work:</p>
-        <p class="ml-3">コミュニティ SaaS の開発</p>
+        <p class="ml-3">BtoBtoC コミュニティ SaaS の開発</p>
         <p class="ml-3">主業務：Frontend 基盤のフルリプレイス</p>
     </div>
     <div>
@@ -76,6 +76,9 @@ layout: intro
       <a class="ml-3" href="https://gotanda--ts.connpass.com/" target="_blank">
         五反田.ts
       </a>
+      <a class="ml-3" href="https://2027.tskaigi.org/side-events/" target="_blank">
+        TSKaigi 27運営
+      </a>
     </div>
   </div>
 </div>
@@ -84,10 +87,10 @@ layout: intro
 
 # プロダクトの UI は誰が決める？
 
-<div class="mt-2 text-lg tight">
+<div class="mt-2 mb-4 text-lg tight">
 
-- 基本的に、**開発者が決めた UI** をユーザーが使う
-- BtoBtoC のプロダクトでは、**中間事業者（クライアント）が UI を組む**場合もある
+- プロダクトは **開発者が決めた UI** をユーザーが使う
+- 一方、BtoBtoC のプロダクトでは、**中間事業者（クライアント）が UI を組む**場合もある
 
 </div>
 
@@ -133,7 +136,7 @@ layout: intro
 
 ---
 
-# ユーザー（中間事業者）が UI を作る方法は 2 通り
+# 事業者が UI を作る方法は 2 通り
 
 <div class="grid grid-cols-2 gap-6 mt-4 ways">
   <div class="card">
@@ -141,7 +144,7 @@ layout: intro
     <p>用意された部品を選んで並べる</p>
     <p class="row"><ph-check-circle /><span>レイアウトが崩れにくい</span></p>
     <p class="row"><ph-warning-circle class="ng" /><span><strong>作れる画面は、部品の組み合わせが基本</strong></span></p>
-    <p class="eg">例: WordPress のブロックエディタ、Shopify のテーマエディタ、Google Sites、Microsoft Power Pages</p>
+    <p class="eg">例: WordPress のブロックエディタ、Shopify のテーマエディタ、Google Sites</p>
     <figure class="shot"><img :src="$public('/shot-wp-blocks.png')" alt="WordPress のブロックエディタで、ブロックの一覧を開いた画面" /><figcaption>WordPress のブロックエディタ</figcaption></figure>
   </div>
   <div class="card">
@@ -153,8 +156,6 @@ layout: intro
     <figure class="shot"><img :src="$public('/shot-wp-html.png')" alt="WordPress の「カスタム HTML」ブロックで、HTML を書いている画面" /><figcaption>WordPress の「カスタム HTML」ブロック</figcaption></figure>
   </div>
 </div>
-
-<p class="src">画像: WordPress.org Documentation「Adding a new block」「Custom HTML」</p>
 
 ---
 
@@ -245,8 +246,8 @@ layout: section
 
 <div class="mt-6 text-base tight">
 
-- 事業者が作る画面は、**エンドユーザーがそのまま使う画面**である
-- AIで**いい感じ**には作りたい。しかし、事業者基準の **「ブランド独自性」「デザイン品質の担保」** は必須
+- 事業者が作る画面は、**エンドユーザーがそのまま使う画面**
+- AIで**楽**は作りたいが、事業者基準の **「ブランド独自性」「デザイン品質の担保」** も条件となる
 
 </div>
 
@@ -268,8 +269,6 @@ layout: two-cols
 - 何を作るかは AI に任せ、描画は部品と規約で縛る
 
 </div>
-
-<p class="src">右上の JSON は、<a href="https://github.com/vercel-labs/json-render" target="_blank">github.com/vercel-labs/json-render</a> の README にある例。右下は、同じ spec を <a href="https://json-render.dev/docs/streaming" target="_blank">Streaming のドキュメント</a>の形式で書いたもの（value は省略）</p>
 
 ::right::
 
@@ -362,11 +361,9 @@ export const { registry } = defineRegistry(catalog, {
 
 ---
 
-# しかし、「中間ユーザーが組む UI」とは役割が違う
+# しかし、「事業者が組む UI」とは役割が違う
 
-<p class="mt-2 text-base">これは欠点ではなく<strong>目的の違い</strong>である。json-render は「AI が動的に生成する UI」のために作られている。</p>
-
-<div class="mt-1 text-sm tbl dense">
+<div class="mt-2 mb-4 text-sm tbl dense">
 
 |  | json-render | やりたいこと |
 | --- | --- | --- |
@@ -395,7 +392,7 @@ export const { registry } = defineRegistry(catalog, {
 </div>
 <div class="sk-frame hot">
 <p class="sk-cap">やりたいこと</p>
-<svg class="sk" style="height: 7.6rem" viewBox="0 0 400 136" role="img" aria-label="ユーザーが頼み、AI が生成し、ここだけ変えようと思った部分だけを GUI かカスタム HTML で直す">
+<svg class="sk" style="height: 7.6rem" viewBox="0 0 400 136" role="img" aria-label="事業者が頼み、AI が生成し、ここだけ変えようと思った部分だけを GUI かカスタム HTML で直す">
 <g class="sk-ink" filter="url(#sketch)">
 <use href="#sk-person" x="48" y="66" />
 <path d="M76 56 C98 44 120 32 142 28 M132 22 L143 28 L134 35" />
@@ -405,7 +402,7 @@ export const { registry } = defineRegistry(catalog, {
 <g class="sk-hot"><path d="M340 92 C340 108 324 116 300 118 M310 124 L299 118 L308 111" />
 <path d="M100 122 C86 118 78 106 74 92 M70 102 L74 91 L83 99" /></g>
 </g>
-<text class="sk-name" x="48" y="30" text-anchor="middle">ユーザー</text>
+<text class="sk-name" x="48" y="30" text-anchor="middle">事業者</text>
 <text class="sk-name" x="190" y="35">AI による生成</text>
 <text class="sk-note" x="318" y="79" text-anchor="middle">ここが微妙</text>
 <text class="sk-sub sk-accent" x="200" y="108" text-anchor="middle">特定部分のみ</text><text class="sk-sub sk-accent" x="200" y="127" text-anchor="middle">GUI 変更 / カスタム HTML</text>
@@ -423,7 +420,8 @@ layout: section
 
 ---
 
-# 全体像: 書き手 → 1 本の木 → 描画先
+# 全体像: 書き手 → 共通の抽象構文木（AST）→ 描画先
+<div class="mt-6"></div>
 
 ```mermaid {theme: 'neutral', scale: 0.635}
 flowchart LR
@@ -433,7 +431,7 @@ flowchart LR
     A["AI"]
   end
   C["カタログで検証"]
-  T[("保存する木<br/>HTML の AST")]
+  T[("保存する木<br/>hast（HTML の AST）")]
   E["展開<br/>クラスを足し、<br/>独自の要素を<br/>標準の要素に置き換える"]
   D[("描画する木<br/>標準の要素だけ")]
   subgraph readers["描画先"]
@@ -450,16 +448,7 @@ flowchart LR
   D --> S
 ```
 
-<div class="mt-2 text-base tight">
-
-- 保存する木（AST）を 1 本にして、その前後に**システム境界を 2 つ**引く
-  - **書き手と木のあいだ**: 入力の経路は書き手ごとに違うが、どれも同じカタログで検証する
-  - **木と描画先のあいだ**: 保存する木を、**描画する木に展開**してから、描画先ごとの形に変換する
-- 描画する側は、どの書き手が作った木かを区別しない
-
-</div>
-
-<p class="src">点線は、この試作でまだ作っていない経路。試作では、検証をブラウザで行い、木はメモリに持つだけで永続化していない</p>
+<p class="mt-4 text-lg text-center"><strong>書き手が違っても、保存するAST（hast）は同じ</strong>。描画する側は、どの書き手が作った木かを区別しない</p>
 
 ---
 
@@ -469,11 +458,9 @@ flowchart LR
 <div class="col-span-2">
 <div class="text-base tight">
 
-- **H**ypertext **A**bstract **S**yntax **T**ree。<br>HTML を、木の形のデータで表す仕様
+- **H**ypertext **A**bstract **S**yntax **T**ree。<br>HTML の AST フォーマットの 1 つ
 - ノードは `element` と `text` が中心
-  - `element` は `tagName`、`properties`、`children` を持つ
 - HTML の文字列や、React や Vue の要素に変換するパッケージがある
-- tsugiki では「**保存する木**」に使う
 
 </div>
 <a href="https://github.com/syntax-tree/hast" target="_blank"><img :src="$public('/ogp-hast.png')" class="ogp" alt="GitHub の syntax-tree/hast。Hypertext Abstract Syntax Tree format" /></a>
@@ -515,7 +502,7 @@ flowchart LR
 
 ---
 
-# 2 人の書き手の出力が、同じ木になる
+# HTML と AI の出力が、同じ木になる
 
 <div class="tri-grid wide-right mt-3">
 <div>
@@ -575,7 +562,7 @@ flowchart LR
 
 <p class="mt-3 text-base">どちらの経路でも、同じ形の hast になる。<strong>保存するのはこの木だけ</strong>で、AI の JSON は保存しない。</p>
 
-<p class="src">試作では、木をメモリに持つだけで、データベースには書いていない</p>
+<p class="src">今回のサンプルでは、木をメモリに持つだけで、データベースには書いていない</p>
 
 <style>
 .slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
@@ -623,17 +610,17 @@ export const BLOCK_ELEMENTS:
 
 <div class="flow mt-3 conv">
   <div>
-    <p class="who">AI の JSON<span class="pill line">保存しない</span></p>
+    <p class="who">AI の JSON(中間spec)<span class="pill line">保存しない</span></p>
     <p class="what"><code>{ "block": "textbox", "props": { "name": "name" } }</code></p>
   </div>
   <span class="lbl"><span>カタログで検証し、<br>対応表で置き換える</span><ph-arrow-right /></span>
   <div class="hot">
     <p class="who">保存する木（hast）<span class="pill solid">保存する</span></p>
-    <p class="what"><code>&lt;input type="text" name="name"&gt;</code></p>
+    <p class="what"><code class="hast">{ type: "element", tagName: "input",<br>&nbsp;&nbsp;properties: { type: "text", name: "name", … } }</code></p>
   </div>
 </div>
 
-<p class="mt-3 text-base">カタログと対応表は<strong>コード</strong>で、保存するデータではない。保存するのは、変換を済ませた木だけである。</p>
+<p class="mt-3 text-base">カタログと対応表は<strong>コード</strong>で、保存するデータではない。</p>
 
 <style>
 .slidev-code, .slidev-code * { font-size: 10px !important; line-height: 1.45 !important; }
@@ -643,7 +630,8 @@ export const BLOCK_ELEMENTS:
 .conv .what { white-space: nowrap; }
 .conv .who { font-size: 1rem; }
 .conv .who .pill { margin-left: 0.6rem; font-size: 0.7rem; vertical-align: middle; }
-.conv .what code { font-size: 0.7rem; }
+.conv .what code { font-size: 10.5px; }
+.conv .what code.hast { display: inline-block; text-align: left; line-height: 1.5; }
 </style>
 
 ---
@@ -722,7 +710,7 @@ apps/
 <text class="sk-name" x="342" y="274" text-anchor="middle">HTML で開く</text>
 <text class="sk-name" x="130" y="282" text-anchor="middle">人が直す</text>
 <text class="sk-note sk-accent" x="150" y="150" text-anchor="end">カタログで検証</text>
-<text class="sk-note" x="246" y="196" text-anchor="middle">木は 1 本のまま</text>
+<text class="sk-note" x="246" y="196" text-anchor="middle">木は同じまま</text>
 </svg>
 </div>
 <div class="text-lg merit-list">
@@ -749,7 +737,7 @@ apps/
 
 <div class="mt-8 text-lg summary">
 
-- Generative UI はさらに広がり、「ユーザー（中間事業者）が決める UI」の**書き手にも AI が加わっていく**
+- Generative UI はさらに広がり、「ユーザー（事業者）が決める UI」の**書き手にも AI が加わっていく**
 - ただしビジネス上、AI に UI を丸投げするのは難しく、「**人の手**」が介在するケースはまだ続きそう
 - そのとき、AI と人の双方をつなぐ、検証と変換の「**描画基盤**」が重要になる
 - ビジネス固有の事情を取り入れた **AST を中間表現として保存**すると、描画先を選ばずに済む

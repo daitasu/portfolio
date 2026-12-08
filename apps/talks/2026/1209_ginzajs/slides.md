@@ -440,48 +440,6 @@ flowchart LR
 
 ---
 
-# ディレクトリ構成
-
-<p class="mt-2 text-base">サンプルとして、tsugiki という名前で描画基盤とアンケートアプリを作った場合</p>
-
-<div class="grid grid-cols-5 gap-6 mt-3 items-start">
-<div class="col-span-3">
-
-```txt
-packages/
-├─ tsugiki-catalog/     AI が読むカタログ（Zod）
-├─ tsugiki-core/
-│  ├─ table.ts          ブロックと HTML 要素の対応表
-│  ├─ parseBlocks.ts    AI の JSON → 検証 → 保存する木
-│  ├─ parseHtml.ts      HTML → 検証 → 保存する木
-│  ├─ printHtml.ts      保存する木 → HTML の文字列
-│  └─ expandTree.ts     保存する木 → 描画する木（展開）
-├─ tsugiki-registry/    ブロックごとの見た目の表
-└─ tsugiki-vue/         描画する木 → Vue の要素
-apps/
-└─ questionnaire/       アンケート作成の画面（デモ）
-```
-
-</div>
-<div class="col-span-2 text-base tight">
-
-- **書き手と木のあいだ**
-  - catalog と、core の parse
-- **木と描画先のあいだ**
-  - core の expandTree と、registry
-- **描画先**
-  - vue（renderer にあたる）
-- catalog、core、registry は<br>**Vue に依存しない**
-
-</div>
-</div>
-
-<style>
-.slidev-code, .slidev-code * { font-size: 11px !important; line-height: 1.6 !important; }
-</style>
-
----
-
 # hast とは: HTML を表す AST
 
 <div class="grid grid-cols-5 gap-6 mt-4 items-start">
@@ -663,6 +621,48 @@ export const BLOCK_ELEMENTS:
 .conv .who { font-size: 1rem; }
 .conv .who .pill { margin-left: 0.6rem; font-size: 0.7rem; vertical-align: middle; }
 .conv .what code { font-size: 0.7rem; }
+</style>
+
+---
+
+# ディレクトリ構成
+
+<p class="mt-2 text-base">サンプルとして、tsugiki という名前で描画基盤とアンケートアプリを作った場合</p>
+
+<div class="grid grid-cols-5 gap-6 mt-3 items-start">
+<div class="col-span-3">
+
+```txt
+packages/
+├─ tsugiki-catalog/     AI が読むカタログ（Zod）
+├─ tsugiki-core/
+│  ├─ table.ts          ブロックと HTML 要素の対応表
+│  ├─ parseBlocks.ts    AI の JSON → 検証 → 保存する木
+│  ├─ parseHtml.ts      HTML → 検証 → 保存する木
+│  ├─ printHtml.ts      保存する木 → HTML の文字列
+│  └─ expandTree.ts     保存する木 → 描画する木（展開）
+├─ tsugiki-registry/    ブロックごとの見た目の表
+└─ tsugiki-vue/         描画する木 → Vue の要素
+apps/
+└─ questionnaire/       アンケート作成の画面（デモ）
+```
+
+</div>
+<div class="col-span-2 text-base tight">
+
+- **書き手と木のあいだ**
+  - catalog と、core の parse
+- **木と描画先のあいだ**
+  - core の expandTree と、registry
+- **描画先**
+  - vue（renderer にあたる）
+- catalog、core、registry は<br>**Vue に依存しない**
+
+</div>
+</div>
+
+<style>
+.slidev-code, .slidev-code * { font-size: 11px !important; line-height: 1.6 !important; }
 </style>
 
 ---

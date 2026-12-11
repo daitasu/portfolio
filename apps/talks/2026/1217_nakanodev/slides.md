@@ -461,8 +461,6 @@ $: note("<[c4,eb4,g4] [c4,eb4,ab4] [eb4,g4,bb4] [d4,f4,bb4]>").sound("supersaw")
 
 # 最後に、あのメロディを
 
-<v-click>
-
 <div class="grid grid-cols-[2fr_3fr] gap-8 popo">
 <div>
 
@@ -485,12 +483,9 @@ S$: note(popo).sound("square").gain(0.3)
 </div>
 </div>
 
-</v-click>
-
 <!--
 09:00〜10:00（1 周 12 小節 = 24 秒）
 - 09:00 ちょうどに Ctrl+. で Drop を止める（無音で一拍おく）
-- スライドはタイトルだけ見せる。鳴ってからクリックでコードを出す
 1. S$: note(popo).sound("square") を外して Ctrl+Enter → 止めてから再開するので、必ず 1 小節目から鳴る
 2. 7 小節目あたりで 2 行目（1 オクターブ上 + delay）を外す
 3. 2 周目の頭までに、残り 3 行（キック、ハイハット、ベース）をまとめて選んで外す

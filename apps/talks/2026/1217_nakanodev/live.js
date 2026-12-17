@@ -1,5 +1,17 @@
 // FROM ZERO TO "INVITE" feat. Strudel
 // 行にカーソルを置いて Cmd+/ でコメントを外し、Ctrl+Enter で反映する。全部止めるのは Ctrl+.
+//
+// Phase 4 Build-up（1 手順ごとに Ctrl+Enter）
+//   1. oh を外す
+//   2. Melody の 1 行目を戻し、2 行目を外す（1 行ずつ）
+//   3. hh を *16 にする
+//   4. Bass の 1 行目を lpf(1200) にする
+//   5. hh を *32 にして、sd*16 を外す
+// Phase 5 Drop（全部編集してから、小節の頭で Ctrl+Enter）
+//   1. sd*16 を戻す
+//   2. hh を *16 に戻す
+//   3. Bass の 1 行目を戻し、2 行目を外す（1 行ずつ）
+//   4. Chords を外す
 
 setcpm(120/4) // 120 BPM、4/4 拍子（1 cycle = 1 小節）
 

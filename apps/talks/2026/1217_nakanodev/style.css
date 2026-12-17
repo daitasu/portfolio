@@ -1,0 +1,56 @@
+.tight li { margin: 0.25rem 0 !important; line-height: 1.6 !important; }
+.slidev-layout pre.slidev-code { font-size: 1.05rem !important; line-height: 1.7 !important; }
+.slidev-layout pre.slidev-code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.popo pre.slidev-code { font-size: 0.95rem !important; line-height: 1.5 !important; }
+.terms .card { padding: 1.3rem 1.6rem; border-radius: 12px; background: var(--dt-surface); border: 1px solid var(--dt-border); }
+.slidev-layout .terms h3 { margin: 0 0 0.6rem; font-size: 1.4rem; font-weight: 700; color: var(--dt-accent); }
+.slidev-layout .terms li { margin: 0.45rem 0 !important; line-height: 1.6 !important; font-size: 1.15rem; }
+.slidev-layout h1 s { opacity: 0.45; }
+.slidev-layout.closing h1 { font-size: 2.8rem; }
+.slidev-layout p.reveal { margin-top: 2rem; font-size: 1.6rem; color: var(--dt-text); }
+.slidev-layout .trivia h3 { margin: 0.7rem 1.1rem 0.3rem; font-size: 1.2rem; font-weight: 700; color: var(--dt-accent); }
+.slidev-layout .trivia li { margin: 0.2rem 0 !important; line-height: 1.6 !important; font-size: 0.95rem; }
+.slidev-layout p.src { margin-top: 0.8rem; font-size: 0.7rem; color: var(--dt-text-muted); }
+.slidev-layout p.tempo { margin-top: 1.4rem; font-size: 1.1rem; color: var(--dt-text-muted); }
+.slidev-layout.today h1 { font-size: 3.4rem; line-height: 1.35; }
+.trivia .card { overflow: hidden; border-radius: 12px; background: var(--dt-surface); border: 1px solid var(--dt-border); }
+.trivia figure { position: relative; margin: 0; }
+.trivia figure img { display: block; width: 100%; height: 13rem; object-fit: cover; }
+.trivia figcaption { position: absolute; right: 0; bottom: 0; padding: 0.15rem 0.5rem; font-size: 0.6rem; color: #fff; background: rgb(0 0 0 / 0.55); border-top-left-radius: 6px; }
+.slidev-layout .trivia ul { margin: 0 1.1rem 0.8rem; }
+
+/* Strudel とは？：TidalCycles から Strudel への矢印 */
+.lineage { display: grid; gap: 0.5rem; }
+.lineage .card { display: grid; grid-template-columns: 11rem 1fr; align-items: center; padding: 0.9rem 1.6rem; }
+.slidev-layout .lineage h3 { margin: 0; font-size: 1.5rem; }
+.lineage-arrow { display: grid; place-items: center; color: var(--dt-accent); }
+
+/* 今日は…：音符。線は SketchDefs の #sketch で揺らす。色は currentColor で渡す（<use> の中まで届く） */
+html .slidev-layout .today-notes { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: var(--dt-text-muted); }
+.today-notes svg.sk { width: 100%; height: 100%; }
+.today-notes .nt-ink { stroke: currentColor; }
+.nt-head { fill: currentColor; }
+.nt-hot { color: var(--dt-accent); }
+.nt-bob { animation: nt-bob 3.8s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes nt-bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+
+/* 単語帳：コードの断片と、ひとことの意味 */
+.vocab { display: grid; gap: 1rem; margin-top: 0.3rem; }
+.slidev-layout .vocab h3 { margin: 0 0 0.45rem; font-size: 1rem; font-weight: 700; color: var(--dt-text-muted); }
+.slidev-layout .vocab h3 code { margin-left: 0.4rem; font-size: 0.9rem; font-weight: 400; }
+.vocab dl { display: flex; flex-wrap: wrap; gap: 0.45rem 0.5rem; margin: 0; }
+.vocab dl > div { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.28rem 0.7rem; border-radius: 8px; background: var(--dt-surface); border: 1px solid var(--dt-border); }
+.vocab dt { font-family: var(--slidev-code-font-family); font-size: 1.02rem; font-weight: 700; color: var(--dt-accent); white-space: nowrap; }
+.vocab dd { margin: 0; font-size: 0.9rem; white-space: nowrap; }
+
+/* 締め：「呼び込み君」を 1 文字ずつ、売り場の POP のように色分けする */
+.pop i { font-style: normal; }
+.pop i:nth-child(1) { color: #ff6b6b; }
+.pop i:nth-child(2) { color: #ffb347; }
+.pop i:nth-child(3) { color: #ffe066; }
+.pop i:nth-child(4) { color: #5fd68a; }
+.pop i:nth-child(5) { color: #62c4ff; }
+.slidev-layout p.reveal b { color: #ffe066; }
+@media (prefers-reduced-motion: reduce) {
+  .nt-bob { animation: none; }
+}

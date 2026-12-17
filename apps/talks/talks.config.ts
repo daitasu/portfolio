@@ -3,6 +3,7 @@
 import type { TalkEntry } from "@daitasu/shared/talks";
 
 export const talks: TalkEntry[] = [
+  { kind: "slidev", slug: "2026/1217_nakanodev", status: "draft" },
   { kind: "slidev", slug: "2026/1209_ginzajs" },
   { kind: "slidev", slug: "2026/1117_gotandats" },
   { kind: "slidev", slug: "2026/261016_tamadev" },

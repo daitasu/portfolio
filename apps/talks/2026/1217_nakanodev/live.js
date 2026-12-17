@@ -52,8 +52,11 @@ const popo = `<
   ~
 >`
 // #endregion popo
-// S$: note(popo).sound("square").gain(0.3)
-// S$: note(popo).add(note(12)).sound("sawtooth").lpf(3000).delay(0.25).room(0.3).gain(0.15)
+// Ctrl+. で止めてから、上から 1 行ずつ外す。止めると 1 小節目から数え直すので、最初の 12 小節（24 秒）が Build-up になる
 // S$: sound("bd*4").bank("RolandTR909")
 // S$: sound("hh*8").bank("RolandTR909").gain(0.4)
 // S$: note("<d2!2 b1!2 g1!2 a1!2 d2!3 ~>").struct("[~ x]*4").sound("sawtooth").lpf(800).gain(0.5)
+// S$: sound("<~!8 sd*4 sd*8 sd*16 sd*32 ~!24>").bank("RolandTR909").gain(0.3)
+// ↓ 12 小節目までに外せば、13 小節目ちょうどに 1 小節目から鳴る
+// S$: note(popo).mask("<0!12 1!24>").sound("square").gain(0.3)
+// S$: note(popo).add(note(12)).sound("sawtooth").lpf(3000).delay(0.25).room(0.3).gain(0.15)

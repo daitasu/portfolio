@@ -1,0 +1,5 @@
+# 登壇のディレクトリ名を 261016_ → 1016_ のように他とそろえたので、公開済みの旧 URL を新 URL へ転送する
+/talks/2026/261016_tamadev/* /talks/2026/1016_tamadev/:splat 301
+/slides/2026/261016_tamadev/* /slides/2026/1016_tamadev/:splat 301
+/talks/2026/261012_frontendconf_kansai/* /talks/2026/1012_frontendconf_kansai/:splat 301
+/slides/2026/261012_frontendconf_kansai/* /slides/2026/1012_frontendconf_kansai/:splat 301

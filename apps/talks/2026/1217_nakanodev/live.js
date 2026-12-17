@@ -1,5 +1,17 @@
 // FROM ZERO TO "INVITE" feat. Strudel
 // 行にカーソルを置いて Cmd+/ でコメントを外し、Ctrl+Enter で反映する。全部止めるのは Ctrl+.
+//
+// Phase 4 Build-up（1 手順ごとに Ctrl+Enter）
+//   1. oh を外す
+//   2. Melody の 1 行目を戻し、2 行目を外す（1 行ずつ）
+//   3. hh を *16 にする
+//   4. Bass の 1 行目を lpf(1200) にする
+//   5. hh を *32 にして、sd*16 を外す
+// Phase 5 Drop（全部編集してから、小節の頭で Ctrl+Enter）
+//   1. sd*16 を戻す
+//   2. hh を *16 に戻す
+//   3. Bass の 1 行目を戻し、2 行目を外す（1 行ずつ）
+//   4. Chords を外す
 
 setcpm(120/4) // 120 BPM、4/4 拍子（1 cycle = 1 小節）
 
@@ -40,8 +52,11 @@ const popo = `<
   ~
 >`
 // #endregion popo
-// S$: note(popo).sound("square").gain(0.3)
-// S$: note(popo).add(note(12)).sound("sawtooth").lpf(3000).delay(0.25).room(0.3).gain(0.15)
+// 上から 1 行ずつ外す（ここが Build-up）
 // S$: sound("bd*4").bank("RolandTR909")
 // S$: sound("hh*8").bank("RolandTR909").gain(0.4)
 // S$: note("<d2!2 b1!2 g1!2 a1!2 d2!3 ~>").struct("[~ x]*4").sound("sawtooth").lpf(800).gain(0.5)
+// S$: sound("sd*16").bank("RolandTR909").gain(0.3)
+// ↓ sd*16 を戻してこの行を外し、Ctrl+. → Ctrl+Enter。止めずに鳴らすと、メロディが途中の小節から始まる
+// S$: note(popo).sound("square").gain(0.3)
+// S$: note(popo).add(note(12)).sound("sawtooth").lpf(3000).delay(0.25).room(0.3).gain(0.15)

@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { findDecks } from "@daitasu/shared/decks";
 
 const TALKS_DIR = join(fileURLToPath(import.meta.url), "../..");
@@ -21,7 +21,7 @@ if (arg) {
   );
   if (match) {
     console.log(`\nStarting dev server for: ${match.title}\n`);
-    execSync(`npx slidev --open ${match.slidesPath}`, {
+    execFileSync("npx", ["slidev", "--open", match.slidesPath], {
       stdio: "inherit",
       cwd: TALKS_DIR,
     });
@@ -47,7 +47,7 @@ rl.question("Enter number: ", (answer) => {
   }
   const selected = talks[index];
   console.log(`\nStarting dev server for: ${selected.title}\n`);
-  execSync(`npx slidev --open ${selected.slidesPath}`, {
+  execFileSync("npx", ["slidev", "--open", selected.slidesPath], {
     stdio: "inherit",
     cwd: TALKS_DIR,
   });

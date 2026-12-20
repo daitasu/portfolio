@@ -1,6 +1,6 @@
 {
   "private": true,
-  "packageManager": "pnpm@10.12.1",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "dev": "pnpm --filter talks run dev",
     "dev:portfolio": "pnpm --filter portfolio run dev",

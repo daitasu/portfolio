@@ -1,0 +1,39 @@
+name: Dependabot Auto Merge
+
+# Dependabot の PR は pull_request だと secrets を読めないので、pull_request_target で受ける。
+# checkout されるのは base（main）側で、PR のコードは実行しない。
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  dependabot-automerge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Generate App Token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v4
+
+      # main へのマージは App のトークンで行うので、そのまま deploy.yml（本番デプロイ）が走る。
+      - uses: daitasu/cc-deps-patrol@v1.3.0
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude-github-token: ${{ steps.app-token.outputs.token }}
+          patch-strategy: "verify-and-merge"
+          minor-strategy: "review-and-merge"
+          major-strategy: "review-only"
+          reviewer-login: "deps-keeper"
+          review-language: "ja"

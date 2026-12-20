@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # ルート + pnpm workspace（apps/*, packages/*）
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    # 公開から 3 日経ったバージョンだけを対象にする。脆弱性対応（security updates）には効かず、そちらは即 PR になる。
+    cooldown:
+      default-days: 3
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns:
+          - "*"

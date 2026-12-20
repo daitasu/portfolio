@@ -19,15 +19,15 @@ jobs:
     steps:
       - name: Generate App Token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # main へのマージは App のトークンで行うので、そのまま deploy.yml（本番デプロイ）が走る。
-      - uses: daitasu/cc-deps-patrol@v1.3.0
+      - uses: daitasu/cc-deps-patrol@2d4929b66da909eb875822bf6115109c4ec424d2 # v1.3.0
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

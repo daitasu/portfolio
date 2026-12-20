@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { findDecks } from "@daitasu/shared/decks";
 
 const TALKS_DIR = join(fileURLToPath(import.meta.url), "../..");
@@ -19,8 +19,9 @@ const exportTalk = (selected) => {
   mkdirSync(outDir, { recursive: true });
 
   console.log(`\nExporting: ${selected.title}\n`);
-  execSync(
-    `npx slidev export ${selected.slidesPath} --output ${join(outDir, "slides.pdf")}`,
+  execFileSync(
+    "npx",
+    ["slidev", "export", selected.slidesPath, "--output", join(outDir, "slides.pdf")],
     { stdio: "inherit", cwd: TALKS_DIR },
   );
   console.log(`\nExported to: ${outDir}/slides.pdf`);

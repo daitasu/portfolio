@@ -16,11 +16,11 @@
     "@slidev/cli": "^52.16.0",
     "@slidev/theme-default": "latest",
     "@slidev/types": "^52.16.0",
-    "vue": "^3.5.33"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "playwright-chromium": "^1.64.1",
-    "sharp": "^0.35.5"
+    "playwright-chromium": "^1.66.0",
+    "sharp": "^0.35.6"
   },
   "exports": {
     "./config": "./talks.config.ts"

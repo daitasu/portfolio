@@ -15,7 +15,7 @@
     "@daitasu/shared": "workspace:*",
     "@slidev/cli": "^52.16.0",
     "@slidev/theme-default": "latest",
-    "@slidev/types": "^52.16.0",
+    "@slidev/types": "^53.5.1",
     "vue": "^3.5.33"
   },
   "devDependencies": {

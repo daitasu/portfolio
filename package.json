@@ -11,6 +11,6 @@
     "check": "pnpm --filter @daitasu/shared run typecheck && pnpm --filter portfolio run check"
   },
   "devDependencies": {
-    "wrangler": "4.153.0"
+    "wrangler": "4.177.0"
   }
 }
